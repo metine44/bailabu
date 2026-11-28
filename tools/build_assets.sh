@@ -79,6 +79,7 @@ song "_shared/thumbnails/raw/E06.png" toys
 song "_shared/thumbnails/raw/E07.png" feelings
 song "_shared/thumbnails/raw/E08.png" picnic
 song "_shared/thumbnails/raw/E09.png" brave
+song "_shared/thumbnails/raw/E10.png" booboo
 song "_shared/thumbnails/raw/E11.png" notyet
 song "Tontis Ada/episodes/E01_Gokkusagi/images/final/T01.png" rainbow
 
