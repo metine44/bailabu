@@ -72,6 +72,8 @@ song "Geschichten/episodes/W04_Dondurmam_Nereye_Gitti/output/thumbnail.en.jpg" i
 song "Geschichten/episodes/W04_Dondurmam_Nereye_Gitti/output/thumbnail.tr.jpg" icecream-tr
 song "Geschichten/episodes/K05_Acil_Sofram/output/thumbnail.en.jpg" sofra
 song "Geschichten/episodes/K05_Acil_Sofram/output/thumbnail.tr.jpg" sofra-tr
+song "_shared/thumbnails/raw/K06.png" yogurt   # TR only: no EN thumbnail, the raw hero art serves the other languages
+song "Geschichten/episodes/K06_Hoca_Gole_Maya/output/thumbnail.tr.jpg" yogurt-tr
 song "_shared/thumbnails/raw/E01.png" cake
 song "_shared/thumbnails/raw/E02.png" ball
 song "_shared/thumbnails/raw/E03.png" turn
