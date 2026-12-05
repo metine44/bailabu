@@ -923,6 +923,7 @@ OBJ.renkli = { kind: "toy", cast: CAST.find(c => c.id === "renkli") };
 const VIDEOS = [
   { id: "rainbow",  cat: "story",   tag: "story",     t: { en: "The Rainbow of Bailabu Island", es: "El Arcoíris de la Isla Bailabu", de: "Der Regenbogen der Bailabu-Insel", pt: "O Arco-Íris da Ilha Bailabu", ar: "قوسُ قزح جزيرة بايلابو", tr: "Tontiş Ada'nın Gökkuşağı" } },
   { id: "count10",  cat: "song",    tag: "counting",  live: ["tr"], yt: { tr: "_WOZQbbG74Y" }, t: { en: "Count to 10 with Rolly", es: "Cuenta hasta 10 con Rolly", de: "Zählen bis 10 mit Rolly", pt: "Conte até 10 com o Rolly", ar: "لِنَعُدَّ حتى ١٠ مع رولي", tr: "Sayıları Öğreniyorum" } },
+  { id: "abc",      cat: "song",    tag: "letters",   t: { en: "ABC Letter Train", es: "El Tren de las Letras", de: "Der Buchstabenzug", pt: "O Trem das Letras", ar: "قطارُ الحروف", tr: "Harfleri Öğreniyorum" } },
   { id: "odd",      cat: "quiz",    tag: "quiz",      live: ["tr", "en"], yt: { tr: "SM-wviZwHNU", en: "zxnx0wJvlLo" }, t: { en: "Which One Is Different?", es: "¿Cuál es diferente?", de: "Welches ist anders?", pt: "Qual é diferente?", ar: "أيُّها مختلف؟", tr: "Hangisi Farklı?" } },
   { id: "honey",    cat: "story",   tag: "story",     trArt: true, live: ["tr", "en"], yt: { tr: "MkD3L4tKx-E", en: "zggZGoe0eC8" }, t: { en: "Who Ate the Honey?", es: "¿Quién se comió la miel?", de: "Wer hat den Honig genascht?", pt: "Quem comeu o mel?", ar: "مَن أكل العسل؟", tr: "Kim Yedi Balı?" } },
   { id: "sleepy",   cat: "lullaby", tag: "lullaby",   live: ["tr"], yt: { tr: "vvpB91mGtvU" }, t: { en: "Sleepy Time on the Farm", es: "Hora de Dormir en la Granja", de: "Schlafenszeit auf dem Bauernhof", pt: "Hora de Dormir na Fazenda", ar: "وقتُ النوم في المزرعة", tr: "Çiftlikte Uyku Vakti" } },
@@ -1028,7 +1029,7 @@ const PRINTS = [
   ["ball", {"all": "Ball", "tr": "Top", "es": "Pelota", "pt": "Bola", "ar": "كرة"}],
   ["star", {"all": "Star", "tr": "Yıldız", "de": "Stern", "es": "Estrella", "pt": "Estrela", "ar": "نجمة"}],
 ];
-const TAG_COLOR = { dance: "bg-leaf", singalong: "bg-coral", counting: "bg-sky", colors: "bg-violet", farm: "bg-tangerine", lullaby: "bg-ink", quiz: "bg-violet", book: "bg-leaf", story: "bg-coral" };
+const TAG_COLOR = { dance: "bg-leaf", singalong: "bg-coral", counting: "bg-sky", letters: "bg-tangerine", colors: "bg-violet", farm: "bg-tangerine", lullaby: "bg-ink", quiz: "bg-violet", book: "bg-leaf", story: "bg-coral" };
 
 /* ---------------- Texts ---------------- */
 const T = {
@@ -1046,7 +1047,7 @@ en: {
   videos_title: "Videos for little ones", videos_text: "Songs, lullabies, quiz games, picture books and stories. Pick what fits the moment!",
   videos_badge: "New videos on the way", videos_lang: "EN on a picture means the video is in English. More languages are on the way.", watch: "Watch",
   cat_all: "All", cat_song: "Songs", cat_lullaby: "Lullabies", cat_quiz: "Quiz & games", cat_book: "Picture books", cat_story: "Stories",
-  tag_dance: "Dance", tag_singalong: "Sing-along", tag_counting: "Counting", tag_colors: "Colors", tag_farm: "Farm animals", tag_lullaby: "Lullaby", tag_quiz: "Quiz", tag_book: "Picture book", tag_story: "Story",
+  tag_dance: "Dance", tag_singalong: "Sing-along", tag_counting: "Counting", tag_letters: "Letters", tag_colors: "Colors", tag_farm: "Farm animals", tag_lullaby: "Lullaby", tag_quiz: "Quiz", tag_book: "Picture book", tag_story: "Story",
   say_again: "Hear it again",
   play_title: "Games & riddles", play_text: "Little games for little hands – no reading needed. Just tap!",
   g_memory: "Memory", g_odd: "Odd one out", g_shadow: "Shadows", g_count: "Counting",
@@ -1108,7 +1109,7 @@ de: {
   videos_title: "Videos für die Kleinsten", videos_text: "Lieder, Schlaflieder, Ratespiele, Bilderbücher und Geschichten. Such aus, was gerade passt!",
   videos_badge: "Neue Videos sind unterwegs", videos_lang: "EN auf dem Bild bedeutet: Das Video ist auf Englisch. Weitere Sprachen sind unterwegs.", watch: "Ansehen",
   cat_all: "Alle", cat_song: "Lieder", cat_lullaby: "Schlaflieder", cat_quiz: "Rätsel & Spiele", cat_book: "Bilderbücher", cat_story: "Geschichten",
-  tag_dance: "Tanzen", tag_singalong: "Mitsingen", tag_counting: "Zählen", tag_colors: "Farben", tag_farm: "Bauernhof", tag_lullaby: "Schlaflied", tag_quiz: "Rätsel", tag_book: "Bilderbuch", tag_story: "Geschichte",
+  tag_dance: "Tanzen", tag_singalong: "Mitsingen", tag_counting: "Zählen", tag_letters: "Buchstaben", tag_colors: "Farben", tag_farm: "Bauernhof", tag_lullaby: "Schlaflied", tag_quiz: "Rätsel", tag_book: "Bilderbuch", tag_story: "Geschichte",
   say_again: "Nochmal hören",
   play_title: "Spiele & Rätsel", play_text: "Kleine Spiele für kleine Hände – ganz ohne Lesen. Einfach tippen!",
   g_memory: "Memory", g_odd: "Was passt nicht?", g_shadow: "Schatten", g_count: "Zählen",
@@ -1170,7 +1171,7 @@ es: {
   videos_title: "Videos para los más pequeños", videos_text: "Canciones, canciones de cuna, juegos de adivinanzas, libros ilustrados y cuentos. ¡Elige lo que mejor te venga!",
   videos_badge: "Más videos en camino", videos_lang: "EN en la imagen significa que el video está en inglés. Pronto habrá más idiomas.", watch: "Ver",
   cat_all: "Todos", cat_song: "Canciones", cat_lullaby: "Canciones de cuna", cat_quiz: "Adivinanzas y juegos", cat_book: "Libros ilustrados", cat_story: "Cuentos",
-  tag_dance: "Baile", tag_singalong: "Para cantar", tag_counting: "Contar", tag_colors: "Colores", tag_farm: "Granja", tag_lullaby: "Canción de cuna", tag_quiz: "Adivinanza", tag_book: "Libro ilustrado", tag_story: "Cuento",
+  tag_dance: "Baile", tag_singalong: "Para cantar", tag_counting: "Contar", tag_letters: "Letras", tag_colors: "Colores", tag_farm: "Granja", tag_lullaby: "Canción de cuna", tag_quiz: "Adivinanza", tag_book: "Libro ilustrado", tag_story: "Cuento",
   say_again: "Escuchar otra vez",
   play_title: "Juegos y adivinanzas", play_text: "Juegos pequeños para manos pequeñas, sin necesidad de leer. ¡Solo toca!",
   g_memory: "Memoria", g_odd: "El diferente", g_shadow: "Sombras", g_count: "Contar",
@@ -1232,7 +1233,7 @@ pt: {
   videos_title: "Vídeos para os pequenos", videos_text: "Músicas, canções de ninar, jogos de perguntas, livros ilustrados e histórias. Escolha o que combina com o momento!",
   videos_badge: "Mais vídeos a caminho", videos_lang: "EN na imagem significa que o vídeo está em inglês. Mais idiomas a caminho.", watch: "Assistir",
   cat_all: "Todos", cat_song: "Músicas", cat_lullaby: "Canções de ninar", cat_quiz: "Quiz e jogos", cat_book: "Livros ilustrados", cat_story: "Histórias",
-  tag_dance: "Dança", tag_singalong: "Cante junto", tag_counting: "Contar", tag_colors: "Cores", tag_farm: "Fazenda", tag_lullaby: "Canção de ninar", tag_quiz: "Quiz", tag_book: "Livro ilustrado", tag_story: "História",
+  tag_dance: "Dança", tag_singalong: "Cante junto", tag_counting: "Contar", tag_letters: "Letras", tag_colors: "Cores", tag_farm: "Fazenda", tag_lullaby: "Canção de ninar", tag_quiz: "Quiz", tag_book: "Livro ilustrado", tag_story: "História",
   say_again: "Ouvir de novo",
   play_title: "Jogos e charadas", play_text: "Joguinhos para mãozinhas – não precisa saber ler. É só tocar!",
   g_memory: "Memória", g_odd: "O diferente", g_shadow: "Sombras", g_count: "Contar",
@@ -1294,7 +1295,7 @@ tr: {
   videos_title: "Küçükler için videolar", videos_text: "Şarkılar, ninniler, bilgi oyunları, resimli kitaplar ve hikâyeler. O ana en uygun olanı seçin!",
   videos_badge: "Yeni videolar yolda", videos_lang: "Resimdeki EN, videonun İngilizce olduğunu gösterir. Yeni diller yolda.", watch: "İzle",
   cat_all: "Hepsi", cat_song: "Şarkılar", cat_lullaby: "Ninniler", cat_quiz: "Bilgi oyunları", cat_book: "Resimli kitaplar", cat_story: "Hikâyeler",
-  tag_dance: "Dans", tag_singalong: "Birlikte söyle", tag_counting: "Sayılar", tag_colors: "Renkler", tag_farm: "Çiftlik", tag_lullaby: "Ninni", tag_quiz: "Oyun", tag_book: "Resimli kitap", tag_story: "Hikâye",
+  tag_dance: "Dans", tag_singalong: "Birlikte söyle", tag_counting: "Sayılar", tag_letters: "Harfler", tag_colors: "Renkler", tag_farm: "Çiftlik", tag_lullaby: "Ninni", tag_quiz: "Oyun", tag_book: "Resimli kitap", tag_story: "Hikâye",
   say_again: "Tekrar dinle",
   play_title: "Oyunlar ve bilmeceler", play_text: "Küçük eller için küçük oyunlar – okumaya gerek yok. Sadece dokun!",
   g_memory: "Hafıza", g_odd: "Hangisi farklı", g_shadow: "Gölgeler", g_count: "Sayalım",
@@ -1356,7 +1357,7 @@ ar: {
   videos_title: "فيديوهات للصغار", videos_text: "أغانٍ وتهويدات وألعاب أسئلة وكتب مصوّرة وقصص. اختاروا ما يناسبكم!",
   videos_badge: "فيديوهات جديدة في الطريق", videos_lang: "يعني EN على الصورة أن الفيديو باللغة الإنجليزية. لغات أخرى في الطريق.", watch: "شاهِدْ",
   cat_all: "الكل", cat_song: "أغانٍ", cat_lullaby: "تهويدات", cat_quiz: "مسابقات وألعاب", cat_book: "كتب مصوّرة", cat_story: "قصص",
-  tag_dance: "رقص", tag_singalong: "غناء جماعي", tag_counting: "العدّ", tag_colors: "الألوان", tag_farm: "المزرعة", tag_lullaby: "تهويدة", tag_quiz: "مسابقة", tag_book: "كتاب مصوّر", tag_story: "قصة",
+  tag_dance: "رقص", tag_singalong: "غناء جماعي", tag_counting: "العدّ", tag_letters: "الحروف", tag_colors: "الألوان", tag_farm: "المزرعة", tag_lullaby: "تهويدة", tag_quiz: "مسابقة", tag_book: "كتاب مصوّر", tag_story: "قصة",
   say_again: "استمعْ مرة أخرى",
   play_title: "ألعاب وألغاز", play_text: "ألعاب صغيرة للأيدي الصغيرة، بلا حاجة إلى القراءة. المسْ فقط!",
   g_memory: "الذاكرة", g_odd: "المختلف", g_shadow: "الظلال", g_count: "العدّ",
