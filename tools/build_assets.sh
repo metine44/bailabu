@@ -23,6 +23,7 @@ song "Kücük Kurbaga/images/final/I01.png"         kiko
 song "Renkli Otobüs/images/final/I02.png"         rolly
 song "Bes Kücük Ördek/images/final/I01.png"       ducks
 song "Ari Viz Viz/images/final/I03.png"           bibi
+song "Baby Shark/images/final/I02.png"            finny
 song "Ali Babanin Ciftligi/images/final/I03.png"  tractor
 song "Parla Yildiz/images/final/I01.png"          lumi
 song "Aydede ile Iyi Geceler/images/final/I01.png" moon

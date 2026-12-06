@@ -31,3 +31,5 @@ One static `index.html` (semantic HTML5, vanilla JS) + compiled Tailwind `assets
 
 ## Domain
 `CNAME` = bailabu.com. DNS (Cloudflare): `A @ 185.199.108.153 / .109.153 / .110.153 / .111.153` (DNS only, grey cloud) and `CNAME www metine44.github.io`. Then GitHub → Settings → Pages → "Enforce HTTPS".
+
+- 2026-12-06: Kıpır / Finny song catalog entry and shared key art added (`finny`); stays hidden until a language is public (`live` empty).
