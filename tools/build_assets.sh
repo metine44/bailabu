@@ -79,6 +79,7 @@ song "Geschichten/episodes/K06_Hoca_Gole_Maya/lang/tr/output/thumbnail.tr.jpg" y
 song "_shared/thumbnails/raw/K02.png" hodjamoon   # TR only, like K06
 song "Geschichten/episodes/K02_Hoca_Ayi_Kurtariyor/lang/tr/output/thumbnail.tr.jpg" hodjamoon-tr
 song "_shared/thumbnails/raw/K07.png" colibri   # ES only: the raw hero art (no lettering) serves every language
+song "_shared/thumbnails/raw/K08.png" gallo   # ES only, like K07
 song "_shared/thumbnails/raw/E01.png" cake
 song "_shared/thumbnails/raw/E02.png" ball
 song "_shared/thumbnails/raw/E03.png" turn
