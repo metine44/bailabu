@@ -32,6 +32,7 @@ song "Minik Balik/Bilder/V2/N05_Flucht_mit_Schwarm_v1.png" minik
 song "Sayilari Ögreniyorum/images/final/G10.png"  count10
 song "Bas Omuz Diz Ayak/images/final/I01.png"      headtoes
 song "Harfleri Ögreniyorum/images/final/T03.png"  abc
+song "Cucu Cantaba la Rana/images/final/T01.png"  cucu   # ES only so far (TR/EN phase 2)
 # video cards of the other formats = the real YouTube thumbnail; -tr = Turkish variant where the thumbnail has text
 song "Quiz/episodes/E01_Hangisi_Farkli/lang/tr/output/thumbnail.jpg" odd
 song "Quiz/episodes/E02_Kimin_Golgesi/lang/tr/output/thumbnail.jpg"  shadow
