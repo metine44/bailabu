@@ -218,6 +218,28 @@
   @media (max-width: 374px) { header a[href="#top"] > span.leading-none { display:none; } }   /* room for the speaker button on very small phones */
   .sound-top { display:grid; place-items:center; width:44px; height:44px; border-radius:9999px; background:#E2F7E1; }
 
+  /* Redesign quick wins 2026-12-09: character hosts instead of emoji icons, pushable buttons, coloring preview */
+  .nav-pill img.host { width:30px; height:30px; object-fit:contain; margin-block:-8px; filter:drop-shadow(0 2px 2px rgba(22,57,90,.18)); }
+  #mobileNav img.host { display:inline-block; width:34px; height:34px; object-fit:contain; margin-block:-6px; vertical-align:middle; }
+  .shelf-title .ico img, .row-title .ico img { width:128%; max-width:none; height:128%; object-fit:contain; margin-top:-30%; filter:drop-shadow(0 3px 3px rgba(22,57,90,.2)); }
+  .btn-push { box-shadow:0 6px 0 var(--edge), 0 14px 24px rgba(22,57,90,.14); transition:transform .15s, box-shadow .15s; }
+  .btn-push:hover { transform:translateY(-2px); box-shadow:0 8px 0 var(--edge), 0 16px 26px rgba(22,57,90,.14); }
+  .btn-push:active { transform:translateY(5px); box-shadow:0 1px 0 var(--edge); }
+  .see-all:active { transform:translateY(3px); box-shadow:0 1px 0 rgba(22,57,90,.13); }
+  #heroArt { cursor:pointer; }
+  .print-row > li.more { display:none; }
+  @media (min-width: 1024px) { .print-row > li { width:166px; } }
+  .print-row.all { flex-wrap:wrap; justify-content:center; overflow:visible; scroll-snap-type:none; }
+  .print-row.all > li.more { display:block; }
+  .print-row.all > li.all-li { display:none; }
+  .shelf:has(.print-row.all) .shelf-btn { display:none !important; }
+  .more-tile { width:100%; background:#FFC83D; color:#16395a; box-shadow:0 7px 0 #D9A21F, 0 16px 28px rgba(22,57,90,.12); }
+  .more-tile:active { transform:translateY(5px); box-shadow:0 2px 0 #D9A21F; }
+  .more-tile .stack { display:grid; place-items:center; width:78%; aspect-ratio:1; }
+  .more-tile .stack img { grid-area:1/1; width:62%; aspect-ratio:4/5; object-fit:contain; background:#fff; border-radius:.8rem; padding:.3rem; box-shadow:0 4px 10px rgba(22,57,90,.18); }
+  .more-tile .stack img:nth-child(1) { transform:rotate(-12deg) translateX(-18%); } .more-tile .stack img:nth-child(3) { transform:rotate(10deg) translateX(18%); }
+  @media (prefers-reduced-motion: reduce) { .btn-push { transition:none; } }
+
   dialog::backdrop { background: rgba(22,57,90,.55); backdrop-filter: blur(3px); }
 
   @media (prefers-reduced-motion: reduce) {
@@ -246,13 +268,13 @@
     </a>
 
     <nav class="hidden md:flex items-center gap-2 ms-auto font-bold text-base lg:text-lg" aria-label="Main">
-      <a href="#videos" class="nav-pill bg-sky-light"><span aria-hidden="true">🎬</span><span data-i18n="nav_videos">Videos</span></a>
-      <a href="#play" class="nav-pill bg-sun-light"><span aria-hidden="true">🎲</span><span data-i18n="nav_play">Games</span></a>
-      <a href="#stories" class="nav-pill bg-coral-light"><span aria-hidden="true">📖</span><span data-i18n="nav_stories">Stories</span></a>
-      <a href="#color-online" class="nav-pill bg-violet-light"><span aria-hidden="true">🎨</span><span data-i18n="nav_coloring">Coloring</span></a>
-      <a href="#channels" class="nav-pill bg-leaf-light hidden lg:inline-flex"><span aria-hidden="true">🌍</span><span data-i18n="nav_channels">Channels</span></a>
-      <a href="#parents" class="nav-pill bg-white ring-2 ring-ink/10 text-sm text-ink/70 hidden xl:inline-flex"><span aria-hidden="true">👪</span><span data-i18n="parents_title">For parents</span></a>
-      <button type="button" hidden class="contact-open ms-1 px-4 py-1.5 rounded-full bg-coral-light hover:bg-coral hover:text-white focus:outline-none focus-visible:ring-4 focus-visible:ring-coral/50" data-i18n="contact">Contact</button>
+      <a href="#videos" class="nav-pill bg-sky-light"><img src="assets/chars/renkli.webp" alt="" width="28" height="28" class="host"><span data-i18n="nav_videos">Videos</span></a>
+      <a href="#play" class="nav-pill bg-sun-light"><img src="assets/chars/afacan.webp" alt="" width="28" height="28" class="host"><span data-i18n="nav_play">Games</span></a>
+      <a href="#stories" class="nav-pill bg-coral-light"><img src="assets/chars/bailabu_bear.webp" alt="" width="28" height="28" class="host"><span data-i18n="nav_stories">Stories</span></a>
+      <a href="#color-online" class="nav-pill bg-violet-light"><img src="assets/chars/balli.webp" alt="" width="28" height="28" class="host"><span data-i18n="nav_coloring">Coloring</span></a>
+      <a href="#channels" class="nav-pill bg-leaf-light hidden lg:inline-flex"><img src="assets/chars/minik_balik.webp" alt="" width="28" height="28" class="host"><span data-i18n="nav_channels">Channels</span></a>
+      <a href="#parents" class="nav-pill bg-white ring-2 ring-ink/10 text-sm text-ink/70 hidden xl:inline-flex"><span data-i18n="parents_title">For parents</span></a>
+      <button type="button" hidden class="contact-open ms-1 px-4 py-1.5 whitespace-nowrap rounded-full bg-coral-light hover:bg-coral hover:text-white focus:outline-none focus-visible:ring-4 focus-visible:ring-coral/50" data-i18n="contact">Contact</button>
     </nav>
 
     <div class="relative ms-auto md:ms-2">
@@ -273,12 +295,12 @@
   </div>
   <nav id="mobileNav" class="md:hidden hidden border-t-2 border-sky-light bg-white" aria-label="Mobile">
     <div class="grid grid-cols-2 gap-2 p-3 font-bold text-lg">
-      <a href="#videos" class="rounded-2xl bg-sky-light px-4 py-3"><span aria-hidden="true">🎬</span> <span data-i18n="nav_videos">Videos</span></a>
-      <a href="#play" class="rounded-2xl bg-sun-light px-4 py-3"><span aria-hidden="true">🎲</span> <span data-i18n="nav_play">Games</span></a>
-      <a href="#stories" class="rounded-2xl bg-coral-light px-4 py-3"><span aria-hidden="true">📖</span> <span data-i18n="nav_stories">Stories</span></a>
-      <a href="#color-online" class="rounded-2xl bg-violet-light px-4 py-3"><span aria-hidden="true">🎨</span> <span data-i18n="nav_coloring">Coloring</span></a>
-      <a href="#channels" class="rounded-2xl bg-leaf-light px-4 py-3"><span aria-hidden="true">🌍</span> <span data-i18n="nav_channels">Channels</span></a>
-      <a href="#parents" class="rounded-2xl bg-cream px-4 py-3"><span aria-hidden="true">👪</span> <span data-i18n="parents_title">For parents</span></a>
+      <a href="#videos" class="rounded-2xl bg-sky-light px-4 py-3"><img src="assets/chars/renkli.webp" alt="" width="28" height="28" class="host"> <span data-i18n="nav_videos">Videos</span></a>
+      <a href="#play" class="rounded-2xl bg-sun-light px-4 py-3"><img src="assets/chars/afacan.webp" alt="" width="28" height="28" class="host"> <span data-i18n="nav_play">Games</span></a>
+      <a href="#stories" class="rounded-2xl bg-coral-light px-4 py-3"><img src="assets/chars/bailabu_bear.webp" alt="" width="28" height="28" class="host"> <span data-i18n="nav_stories">Stories</span></a>
+      <a href="#color-online" class="rounded-2xl bg-violet-light px-4 py-3"><img src="assets/chars/balli.webp" alt="" width="28" height="28" class="host"> <span data-i18n="nav_coloring">Coloring</span></a>
+      <a href="#channels" class="rounded-2xl bg-leaf-light px-4 py-3"><img src="assets/chars/minik_balik.webp" alt="" width="28" height="28" class="host"> <span data-i18n="nav_channels">Channels</span></a>
+      <a href="#parents" class="rounded-2xl bg-cream px-4 py-3"><span data-i18n="parents_title">For parents</span></a>
       <button type="button" hidden class="contact-open rounded-2xl bg-coral-light px-4 py-3 text-start" data-i18n="contact">Contact</button>
     </div>
   </nav>
@@ -288,22 +310,18 @@
 <div id="homepage">
 <!-- ============ Hero ============ -->
 <section id="top" class="relative overflow-hidden bg-sky-light">
-  <img src="assets/brand/hero.webp" alt="Bailabu the bear and his friends on a sunny island" data-i18n-alt="alt_hero" width="2000" height="1116" fetchpriority="high"
+  <img id="heroArt" src="assets/brand/hero.webp" alt="Bailabu the bear and his friends on a sunny island" data-i18n-alt="alt_hero" width="2000" height="1116" fetchpriority="high"
        class="w-full h-60 sm:h-80 object-cover object-[78%_45%] md:absolute md:inset-0 md:h-full md:object-[62%_50%] rtl:-scale-x-100">
   <div class="hidden md:block absolute inset-0 bg-gradient-to-r rtl:bg-gradient-to-l from-white/75 via-white/25 to-transparent"></div>
 
   <div class="relative mx-auto max-w-6xl px-4 pt-6 pb-10 md:pt-12 md:pb-20">
     <div class="max-w-xl">
-      <p class="inline-flex items-center gap-2 rounded-full bg-white/90 px-4 py-1.5 font-bold text-sky-dark shadow-pop" data-i18n="kicker">Stories · quiz games · picture books · songs</p>
-      <h1 class="mt-4 font-display font-extrabold text-4xl leading-[1.05] sm:text-5xl md:text-6xl text-ink" data-i18n="hero_title">Listen, play & learn on Bailabu Island!</h1>
+      <h1 class="font-display font-extrabold text-4xl leading-[1.05] sm:text-5xl md:text-6xl text-ink" data-i18n="hero_title">Listen, play & learn on Bailabu Island!</h1>
       <p class="mt-4 text-lg md:text-xl font-semibold text-ink/80" data-i18n="hero_text">Calm stories, puzzle games, picture books, songs and lullabies for children aged 1–6 – with Bailabu the bear and all his island friends.</p>
       <div class="mt-7 flex flex-wrap gap-3">
 
-        <a href="#play" class="inline-flex items-center gap-2 rounded-full bg-sun px-6 py-3.5 text-lg font-extrabold text-ink shadow-pop-lg hover:-translate-y-0.5 active:translate-y-1 active:shadow-none transition focus:outline-none focus-visible:ring-4 focus-visible:ring-sun/60">
-          <span aria-hidden="true">🎲</span><span data-i18n="cta_play">Let's play!</span>
-        </a>
-        <a href="#videos" class="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3.5 text-lg font-extrabold text-ink shadow-pop-lg hover:-translate-y-0.5 active:translate-y-1 active:shadow-none transition focus:outline-none focus-visible:ring-4 focus-visible:ring-sky/50">
-          <svg viewBox="0 0 24 24" class="w-5 h-5 text-berry rtl:-scale-x-100" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span data-i18n="nav_videos">Videos</span>
+        <a href="#play" class="btn-push inline-flex items-center gap-2 rounded-full bg-sun px-7 py-4 text-xl font-extrabold text-ink focus:outline-none focus-visible:ring-4 focus-visible:ring-sun/60" style="--edge:#D9A21F">
+          <svg viewBox="0 0 24 24" class="w-6 h-6 rtl:-scale-x-100" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span data-i18n="cta_play">Let's play!</span>
         </a>
       </div>
     </div>
@@ -317,7 +335,7 @@
 <section id="friends" class="shelf-section sprinkles">
   <div class="shelf-wrap">
     <div class="shelf-head">
-      <h2 class="shelf-title"><span class="ico" style="background:#FFE3EA" aria-hidden="true">👋</span><span data-i18n="friends_title">Meet the island friends</span></h2>
+      <h2 class="shelf-title"><span class="ico" style="background:#FFE3EA" aria-hidden="true"><img src="assets/chars/paytak.webp" alt="" width="96" height="96" class="host"></span><span data-i18n="friends_title">Meet the island friends</span></h2>
       <p class="shelf-sub" data-i18n="friends_text">Tap a friend to say hello!</p>
     </div>
     <div class="shelf"><ul id="friendsGrid" class="shelf-row friends-row"><li><button class="group w-full flex flex-col items-center gap-1 rounded-3xl p-2 focus:outline-none focus-visible:ring-4 focus-visible:ring-sky/50" type="button"><span class="block w-full aspect-square rounded-full p-2 shadow-pop ring-4 ring-white transition group-hover:-translate-y-1" style="background:#DDF3FF"><img src="assets/chars/bailabu_bear.webp" alt="" width="360" height="360" draggable="false" class="w-full h-full object-contain"></span>
@@ -347,7 +365,7 @@
   <svg class="wave text-cream" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 0h1440v40c-120 30-240 30-360 0s-240-30-360 0-240 30-360 0S120 10 0 40z"/></svg>
   <div class="shelf-wrap">
     <div class="shelf-head">
-      <h2 class="shelf-title"><span class="ico" style="background:#FFF" aria-hidden="true">🎲</span><span data-i18n="play_title">Games & riddles</span></h2>
+      <h2 class="shelf-title"><span class="ico" style="background:#FFF" aria-hidden="true"><img src="assets/chars/afacan.webp" alt="" width="96" height="96" class="host"></span><span data-i18n="play_title">Games & riddles</span></h2>
       <a href="#play" class="see-all"><span data-i18n="all_games">All games</span><span aria-hidden="true" class="rtl:-scale-x-100 inline-block">›</span></a>
       <p class="shelf-sub" data-i18n="play_text">Little games for little hands – no reading needed. Just tap!</p>
     </div>
@@ -387,11 +405,10 @@
   <svg class="wave text-sun-light" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 0h1440v40c-120 30-240 30-360 0s-240-30-360 0-240 30-360 0S120 10 0 40z"/></svg>
   <div class="shelf-wrap">
     <div class="shelf-head">
-      <h2 id="videosHeading" class="shelf-title"><span class="ico" style="background:#FFF" aria-hidden="true">🎬</span><span data-i18n="videos_title">Videos for little ones</span></h2>
-      <p class="inline-flex shrink-0 items-center gap-2 rounded-full bg-white px-4 py-2 font-extrabold text-sky-dark shadow-pop"><span aria-hidden="true">✨</span><span data-i18n="videos_badge">New videos on the way</span></p>
+      <h2 id="videosHeading" class="shelf-title"><span class="ico" style="background:#FFF" aria-hidden="true"><img src="assets/chars/renkli.webp" alt="" width="96" height="96" class="host"></span><span data-i18n="videos_title">Videos for little ones</span></h2>
     </div>
     <div id="videoShelves"><div class="scroll-mt-24" id="stories"><span id="tales" class="block scroll-mt-24"></span>
-      <h3 class="row-title"><span class="ico" style="background:#FFE3EA" aria-hidden="true">🔍</span><span>Stories</span></h3>
+      <h3 class="row-title"><span class="ico" style="background:#FFE3EA" aria-hidden="true"><img src="assets/chars/bailabu_bear.webp" alt="" width="96" height="96" class="host"></span><span>Stories</span></h3>
       <div class="shelf" data-ready="1"><ul class="shelf-row video-row"><li class="h-full"><button type="button" id="openStory" class="story-tile group focus:outline-none focus-visible:ring-4 focus-visible:ring-coral">
         <span class="relative block overflow-hidden"><img src="assets/story/cake-09.webp" alt="" width="1280" height="720" loading="lazy" draggable="false" class="w-full aspect-video object-cover group-hover:scale-105 transition duration-300">
         <span class="absolute bottom-3 start-3 inline-flex items-center gap-2 rounded-full bg-coral px-4 py-2 font-extrabold text-white shadow-pop"><span aria-hidden="true">📖</span>Open the book</span></span>
@@ -516,7 +533,7 @@
           <span class="font-display font-extrabold text-lg leading-tight" lang="en" dir="auto">Where Does the Sun Go at Night?</span>
           <span class="ms-auto shrink-0 rounded-full bg-sky-light px-3 py-1 font-extrabold text-sky-dark">Watch</span>
         </span></a></li></ul><button class="shelf-btn prev" type="button" tabindex="-1" aria-hidden="true" hidden=""><svg viewBox="0 0 24 24" class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button><button class="shelf-btn next" type="button" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24" class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button></div></div><div class="scroll-mt-24" id="quiz">
-      <h3 class="row-title"><span class="ico" style="background:#EEE8FF" aria-hidden="true">🧩</span><span>Quiz &amp; games</span></h3>
+      <h3 class="row-title"><span class="ico" style="background:#EEE8FF" aria-hidden="true"><img src="assets/chars/kuku.webp" alt="" width="96" height="96" class="host"></span><span>Quiz &amp; games</span></h3>
       <div class="shelf" data-ready="1"><ul class="shelf-row video-row"><li class="group h-full"><a href="https://www.youtube.com/watch?v=zxnx0wJvlLo" target="_blank" rel="noopener" data-count="video-odd-en" class="flex flex-col h-full rounded-[1.75rem] bg-white shadow-pop-lg overflow-hidden ring-4 ring-white hover:ring-sky/40 transition focus:outline-none focus-visible:ring-sky">
         <span class="relative block overflow-hidden">
           <img src="assets/songs/odd.webp" alt="Which One Is Different?" width="800" height="450" loading="lazy" draggable="false" class="w-full aspect-video object-cover group-hover:scale-105 transition duration-300">
@@ -554,7 +571,7 @@
           <span class="font-display font-extrabold text-lg leading-tight" lang="en" dir="auto">Who Makes This Sound?</span>
           <span class="ms-auto shrink-0 rounded-full bg-sky-light px-3 py-1 font-extrabold text-sky-dark">Watch</span>
         </span></a></li></ul><button class="shelf-btn prev" type="button" tabindex="-1" aria-hidden="true" hidden=""><svg viewBox="0 0 24 24" class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button><button class="shelf-btn next" type="button" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24" class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button></div></div><div class="scroll-mt-24" id="books">
-      <h3 class="row-title"><span class="ico" style="background:#E2F7E1" aria-hidden="true">📖</span><span>Picture books</span></h3>
+      <h3 class="row-title"><span class="ico" style="background:#E2F7E1" aria-hidden="true"><img src="assets/chars/findik.webp" alt="" width="96" height="96" class="host"></span><span>Picture books</span></h3>
       <div class="shelf" data-ready="1"><ul class="shelf-row video-row"><li class="group h-full"><a href="https://www.youtube.com/watch?v=TFM-9AcIB-k" target="_blank" rel="noopener" data-count="video-fruits-en" class="flex flex-col h-full rounded-[1.75rem] bg-white shadow-pop-lg overflow-hidden ring-4 ring-white hover:ring-sky/40 transition focus:outline-none focus-visible:ring-sky">
         <span class="relative block overflow-hidden">
           <img src="assets/songs/fruits.webp" alt="Learning Fruits with Bibi" width="800" height="450" loading="lazy" draggable="false" class="w-full aspect-video object-cover group-hover:scale-105 transition duration-300">
@@ -579,8 +596,8 @@
         <span class="flex flex-1 items-center gap-3 p-4">
           <span class="font-display font-extrabold text-lg leading-tight" lang="en" dir="auto">Learning Vegetables with Bibi</span>
           <span class="ms-auto shrink-0 rounded-full bg-sky-light px-3 py-1 font-extrabold text-sky-dark">Watch</span>
-        </span></a></li></ul><button class="shelf-btn prev" type="button" tabindex="-1" aria-hidden="true" hidden=""><svg viewBox="0 0 24 24" class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button><button class="shelf-btn next" type="button" tabindex="-1" aria-hidden="true" hidden=""><svg viewBox="0 0 24 24" class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button></div></div><div class="scroll-mt-24" id="songs">
-      <h3 class="row-title"><span class="ico" style="background:#FFF4D6" aria-hidden="true">🎵</span><span>Songs</span></h3>
+        </span></a></li></ul><button class="shelf-btn prev" type="button" tabindex="-1" aria-hidden="true" hidden=""><svg viewBox="0 0 24 24" class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button><button class="shelf-btn next" type="button" tabindex="-1" aria-hidden="true" hidden=""><svg viewBox="0 0 24 24" class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button></div></div><div class="scroll-mt-24" id="songs"><span id="lullabies" class="block scroll-mt-24"></span>
+      <h3 class="row-title"><span class="ico" style="background:#FFF4D6" aria-hidden="true"><img src="assets/chars/star_yellow.webp" alt="" width="96" height="96" class="host"></span><span>Songs &amp; lullabies</span></h3>
       <div class="shelf" data-ready="1"><ul class="shelf-row video-row"><li class="group h-full"><a href="https://www.youtube.com/watch?v=jcwIPwDc6jI" target="_blank" rel="noopener" data-count="video-rolly-en" class="flex flex-col h-full rounded-[1.75rem] bg-white shadow-pop-lg overflow-hidden ring-4 ring-white hover:ring-sky/40 transition focus:outline-none focus-visible:ring-sky">
         <span class="relative block overflow-hidden">
           <img src="assets/songs/rolly.webp" alt="Rolly the Rainbow Bus" width="800" height="450" loading="lazy" draggable="false" class="w-full aspect-video object-cover group-hover:scale-105 transition duration-300">
@@ -593,9 +610,7 @@
         <span class="flex flex-1 items-center gap-3 p-4">
           <span class="font-display font-extrabold text-lg leading-tight" lang="en" dir="auto">Rolly the Rainbow Bus</span>
           <span class="ms-auto shrink-0 rounded-full bg-sky-light px-3 py-1 font-extrabold text-sky-dark">Watch</span>
-        </span></a></li></ul><button class="shelf-btn prev" type="button" tabindex="-1" aria-hidden="true" hidden=""><svg viewBox="0 0 24 24" class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button><button class="shelf-btn next" type="button" tabindex="-1" aria-hidden="true" hidden=""><svg viewBox="0 0 24 24" class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button></div></div><div class="scroll-mt-24" id="lullabies">
-      <h3 class="row-title"><span class="ico" style="background:#DDF3FF" aria-hidden="true">🌙</span><span>Lullabies</span></h3>
-      <div class="shelf" data-ready="1"><ul class="shelf-row video-row"><li class="group h-full"><a href="https://www.youtube.com/watch?v=_dtNcX-2DLA" target="_blank" rel="noopener" data-count="video-lumi-en" class="flex flex-col h-full rounded-[1.75rem] bg-white shadow-pop-lg overflow-hidden ring-4 ring-white hover:ring-sky/40 transition focus:outline-none focus-visible:ring-sky">
+        </span></a></li><li class="group h-full"><a href="https://www.youtube.com/watch?v=_dtNcX-2DLA" target="_blank" rel="noopener" data-count="video-lumi-en" class="flex flex-col h-full rounded-[1.75rem] bg-white shadow-pop-lg overflow-hidden ring-4 ring-white hover:ring-sky/40 transition focus:outline-none focus-visible:ring-sky">
         <span class="relative block overflow-hidden">
           <img src="assets/songs/lumi.webp" alt="Lumi, the Little Star" width="800" height="450" loading="lazy" draggable="false" class="w-full aspect-video object-cover group-hover:scale-105 transition duration-300">
           <span class="absolute top-3 start-3 rounded-full bg-ink px-3 py-1 text-sm font-extrabold text-white shadow-pop">Lullaby</span>
@@ -608,7 +623,7 @@
           <span class="font-display font-extrabold text-lg leading-tight" lang="en" dir="auto">Lumi, the Little Star</span>
           <span class="ms-auto shrink-0 rounded-full bg-sky-light px-3 py-1 font-extrabold text-sky-dark">Watch</span>
         </span></a></li></ul><button class="shelf-btn prev" type="button" tabindex="-1" aria-hidden="true" hidden=""><svg viewBox="0 0 24 24" class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button><button class="shelf-btn next" type="button" tabindex="-1" aria-hidden="true" hidden=""><svg viewBox="0 0 24 24" class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button></div></div></div><!--/videoShelves-->
-    <p id="videoLangNote" class="mt-2 text-center font-semibold text-ink/60" data-i18n="videos_lang">EN on a picture means the video is in English. More languages are on the way.</p>
+    <p id="videoLangNote" class="mt-2 text-center font-semibold text-ink/60" data-i18n="videos_lang">EN on a picture means the video is in English.</p>
   </div>
 </section>
 
@@ -617,7 +632,7 @@
   <svg class="wave text-sky-light" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 0h1440v40c-120 30-240 30-360 0s-240-30-360 0-240 30-360 0S120 10 0 40z"/></svg>
   <div class="shelf-wrap">
     <div class="shelf-head">
-      <h2 class="shelf-title"><span class="ico" style="background:#FFF" aria-hidden="true">🎨</span><span data-i18n="coloring_title">Coloring pages</span></h2>
+      <h2 class="shelf-title"><span class="ico" style="background:#FFF" aria-hidden="true"><img src="assets/chars/balli.webp" alt="" width="96" height="96" class="host"></span><span data-i18n="coloring_title">Coloring pages</span></h2>
       <a href="#color-online" class="see-all" data-say="nav_coloring"><span data-i18n="online_color">Color online</span><span aria-hidden="true" class="rtl:-scale-x-100 inline-block">›</span></a>
       <p class="shelf-sub"><span data-i18n="coloring_text">Print, grab your crayons and color in your island friends!</span> <span class="text-sm" data-i18n="coloring_hint">PDF, ready to print on A4 or Letter. Free for use at home, in daycare and in kindergarten.</span></p>
     </div>
@@ -625,38 +640,38 @@
        <span class="mt-2 block font-extrabold leading-tight">Bailabu</span></button></li><li><button class="group block w-full h-full text-start rounded-[1.5rem] bg-white p-3 shadow-pop ring-4 ring-white hover:ring-violet/40 hover:-translate-y-0.5 transition focus:outline-none focus-visible:ring-violet" type="button"><img src="assets/print/kiko.webp" alt="Kiko coloring page" width="320" height="400" loading="lazy" class="w-full aspect-[4/5] object-contain">
        <span class="mt-2 block font-extrabold leading-tight">Kiko</span></button></li><li><button class="group block w-full h-full text-start rounded-[1.5rem] bg-white p-3 shadow-pop ring-4 ring-white hover:ring-violet/40 hover:-translate-y-0.5 transition focus:outline-none focus-visible:ring-violet" type="button"><img src="assets/print/bibi.webp" alt="Bibi coloring page" width="320" height="400" loading="lazy" class="w-full aspect-[4/5] object-contain">
        <span class="mt-2 block font-extrabold leading-tight">Bibi</span></button></li><li><button class="group block w-full h-full text-start rounded-[1.5rem] bg-white p-3 shadow-pop ring-4 ring-white hover:ring-violet/40 hover:-translate-y-0.5 transition focus:outline-none focus-visible:ring-violet" type="button"><img src="assets/print/rolly.webp" alt="Rolly coloring page" width="320" height="400" loading="lazy" class="w-full aspect-[4/5] object-contain">
-       <span class="mt-2 block font-extrabold leading-tight">Rolly</span></button></li><li><button class="group block w-full h-full text-start rounded-[1.5rem] bg-white p-3 shadow-pop ring-4 ring-white hover:ring-violet/40 hover:-translate-y-0.5 transition focus:outline-none focus-visible:ring-violet" type="button"><img src="assets/print/blub.webp" alt="Blub coloring page" width="320" height="400" loading="lazy" class="w-full aspect-[4/5] object-contain">
-       <span class="mt-2 block font-extrabold leading-tight">Blub</span></button></li><li><button class="group block w-full h-full text-start rounded-[1.5rem] bg-white p-3 shadow-pop ring-4 ring-white hover:ring-violet/40 hover:-translate-y-0.5 transition focus:outline-none focus-visible:ring-violet" type="button"><img src="assets/print/lumi.webp" alt="Lumi coloring page" width="320" height="400" loading="lazy" class="w-full aspect-[4/5] object-contain">
-       <span class="mt-2 block font-extrabold leading-tight">Lumi</span></button></li><li><button class="group block w-full h-full text-start rounded-[1.5rem] bg-white p-3 shadow-pop ring-4 ring-white hover:ring-violet/40 hover:-translate-y-0.5 transition focus:outline-none focus-visible:ring-violet" type="button"><img src="assets/print/memo.webp" alt="Memo coloring page" width="320" height="400" loading="lazy" class="w-full aspect-[4/5] object-contain">
-       <span class="mt-2 block font-extrabold leading-tight">Memo</span></button></li><li><button class="group block w-full h-full text-start rounded-[1.5rem] bg-white p-3 shadow-pop ring-4 ring-white hover:ring-violet/40 hover:-translate-y-0.5 transition focus:outline-none focus-visible:ring-violet" type="button"><img src="assets/print/tonton.webp" alt="Tonton coloring page" width="320" height="400" loading="lazy" class="w-full aspect-[4/5] object-contain">
-       <span class="mt-2 block font-extrabold leading-tight">Tonton</span></button></li><li><button class="group block w-full h-full text-start rounded-[1.5rem] bg-white p-3 shadow-pop ring-4 ring-white hover:ring-violet/40 hover:-translate-y-0.5 transition focus:outline-none focus-visible:ring-violet" type="button"><img src="assets/print/dot.webp" alt="Dot coloring page" width="320" height="400" loading="lazy" class="w-full aspect-[4/5] object-contain">
-       <span class="mt-2 block font-extrabold leading-tight">Dot</span></button></li><li><button class="group block w-full h-full text-start rounded-[1.5rem] bg-white p-3 shadow-pop ring-4 ring-white hover:ring-violet/40 hover:-translate-y-0.5 transition focus:outline-none focus-visible:ring-violet" type="button"><img src="assets/print/miko.webp" alt="Miko coloring page" width="320" height="400" loading="lazy" class="w-full aspect-[4/5] object-contain">
-       <span class="mt-2 block font-extrabold leading-tight">Miko</span></button></li><li><button class="group block w-full h-full text-start rounded-[1.5rem] bg-white p-3 shadow-pop ring-4 ring-white hover:ring-violet/40 hover:-translate-y-0.5 transition focus:outline-none focus-visible:ring-violet" type="button"><img src="assets/print/kuku.webp" alt="Kuku coloring page" width="320" height="400" loading="lazy" class="w-full aspect-[4/5] object-contain">
-       <span class="mt-2 block font-extrabold leading-tight">Kuku</span></button></li><li><button class="group block w-full h-full text-start rounded-[1.5rem] bg-white p-3 shadow-pop ring-4 ring-white hover:ring-violet/40 hover:-translate-y-0.5 transition focus:outline-none focus-visible:ring-violet" type="button"><img src="assets/print/zippy.webp" alt="Zippy coloring page" width="320" height="400" loading="lazy" class="w-full aspect-[4/5] object-contain">
-       <span class="mt-2 block font-extrabold leading-tight">Zippy</span></button></li><li><button class="group block w-full h-full text-start rounded-[1.5rem] bg-white p-3 shadow-pop ring-4 ring-white hover:ring-violet/40 hover:-translate-y-0.5 transition focus:outline-none focus-visible:ring-violet" type="button"><img src="assets/print/pofi.webp" alt="Pofi coloring page" width="320" height="400" loading="lazy" class="w-full aspect-[4/5] object-contain">
-       <span class="mt-2 block font-extrabold leading-tight">Pofi</span></button></li><li><button class="group block w-full h-full text-start rounded-[1.5rem] bg-white p-3 shadow-pop ring-4 ring-white hover:ring-violet/40 hover:-translate-y-0.5 transition focus:outline-none focus-visible:ring-violet" type="button"><img src="assets/print/lulu.webp" alt="Lulu coloring page" width="320" height="400" loading="lazy" class="w-full aspect-[4/5] object-contain">
-       <span class="mt-2 block font-extrabold leading-tight">Lulu</span></button></li><li><button class="group block w-full h-full text-start rounded-[1.5rem] bg-white p-3 shadow-pop ring-4 ring-white hover:ring-violet/40 hover:-translate-y-0.5 transition focus:outline-none focus-visible:ring-violet" type="button"><img src="assets/print/mama_duck.webp" alt="Mama Duck coloring page" width="320" height="400" loading="lazy" class="w-full aspect-[4/5] object-contain">
-       <span class="mt-2 block font-extrabold leading-tight">Mama Duck</span></button></li><li><button class="group block w-full h-full text-start rounded-[1.5rem] bg-white p-3 shadow-pop ring-4 ring-white hover:ring-violet/40 hover:-translate-y-0.5 transition focus:outline-none focus-visible:ring-violet" type="button"><img src="assets/print/duckling_siblings.webp" alt="Duckling Siblings coloring page" width="320" height="400" loading="lazy" class="w-full aspect-[4/5] object-contain">
-       <span class="mt-2 block font-extrabold leading-tight">Duckling Siblings</span></button></li><li><button class="group block w-full h-full text-start rounded-[1.5rem] bg-white p-3 shadow-pop ring-4 ring-white hover:ring-violet/40 hover:-translate-y-0.5 transition focus:outline-none focus-visible:ring-violet" type="button"><img src="assets/print/farmer_ali.webp" alt="Farmer Ali coloring page" width="320" height="400" loading="lazy" class="w-full aspect-[4/5] object-contain">
-       <span class="mt-2 block font-extrabold leading-tight">Farmer Ali</span></button></li><li><button class="group block w-full h-full text-start rounded-[1.5rem] bg-white p-3 shadow-pop ring-4 ring-white hover:ring-violet/40 hover:-translate-y-0.5 transition focus:outline-none focus-visible:ring-violet" type="button"><img src="assets/print/tractor.webp" alt="Tractor coloring page" width="320" height="400" loading="lazy" class="w-full aspect-[4/5] object-contain">
-       <span class="mt-2 block font-extrabold leading-tight">Tractor</span></button></li><li><button class="group block w-full h-full text-start rounded-[1.5rem] bg-white p-3 shadow-pop ring-4 ring-white hover:ring-violet/40 hover:-translate-y-0.5 transition focus:outline-none focus-visible:ring-violet" type="button"><img src="assets/print/pompom.webp" alt="Pompom coloring page" width="320" height="400" loading="lazy" class="w-full aspect-[4/5] object-contain">
-       <span class="mt-2 block font-extrabold leading-tight">Pompom</span></button></li><li><button class="group block w-full h-full text-start rounded-[1.5rem] bg-white p-3 shadow-pop ring-4 ring-white hover:ring-violet/40 hover:-translate-y-0.5 transition focus:outline-none focus-visible:ring-violet" type="button"><img src="assets/print/mumu.webp" alt="Mumu coloring page" width="320" height="400" loading="lazy" class="w-full aspect-[4/5] object-contain">
-       <span class="mt-2 block font-extrabold leading-tight">Mumu</span></button></li><li><button class="group block w-full h-full text-start rounded-[1.5rem] bg-white p-3 shadow-pop ring-4 ring-white hover:ring-violet/40 hover:-translate-y-0.5 transition focus:outline-none focus-visible:ring-violet" type="button"><img src="assets/print/tula_and_the_chicks.webp" alt="Tula and the Chicks coloring page" width="320" height="400" loading="lazy" class="w-full aspect-[4/5] object-contain">
-       <span class="mt-2 block font-extrabold leading-tight">Tula and the Chicks</span></button></li><li><button class="group block w-full h-full text-start rounded-[1.5rem] bg-white p-3 shadow-pop ring-4 ring-white hover:ring-violet/40 hover:-translate-y-0.5 transition focus:outline-none focus-visible:ring-violet" type="button"><img src="assets/print/badi.webp" alt="Badi coloring page" width="320" height="400" loading="lazy" class="w-full aspect-[4/5] object-contain">
-       <span class="mt-2 block font-extrabold leading-tight">Badi</span></button></li><li><button class="group block w-full h-full text-start rounded-[1.5rem] bg-white p-3 shadow-pop ring-4 ring-white hover:ring-violet/40 hover:-translate-y-0.5 transition focus:outline-none focus-visible:ring-violet" type="button"><img src="assets/print/toby.webp" alt="Toby coloring page" width="320" height="400" loading="lazy" class="w-full aspect-[4/5] object-contain">
-       <span class="mt-2 block font-extrabold leading-tight">Toby</span></button></li><li><button class="group block w-full h-full text-start rounded-[1.5rem] bg-white p-3 shadow-pop ring-4 ring-white hover:ring-violet/40 hover:-translate-y-0.5 transition focus:outline-none focus-visible:ring-violet" type="button"><img src="assets/print/the_moon.webp" alt="The Moon coloring page" width="320" height="400" loading="lazy" class="w-full aspect-[4/5] object-contain">
-       <span class="mt-2 block font-extrabold leading-tight">The Moon</span></button></li><li><button class="group block w-full h-full text-start rounded-[1.5rem] bg-white p-3 shadow-pop ring-4 ring-white hover:ring-violet/40 hover:-translate-y-0.5 transition focus:outline-none focus-visible:ring-violet" type="button"><img src="assets/print/elephant.webp" alt="Elephant coloring page" width="320" height="400" loading="lazy" class="w-full aspect-[4/5] object-contain">
-       <span class="mt-2 block font-extrabold leading-tight">Elephant</span></button></li><li><button class="group block w-full h-full text-start rounded-[1.5rem] bg-white p-3 shadow-pop ring-4 ring-white hover:ring-violet/40 hover:-translate-y-0.5 transition focus:outline-none focus-visible:ring-violet" type="button"><img src="assets/print/flamingo.webp" alt="Flamingo coloring page" width="320" height="400" loading="lazy" class="w-full aspect-[4/5] object-contain">
-       <span class="mt-2 block font-extrabold leading-tight">Flamingo</span></button></li><li><button class="group block w-full h-full text-start rounded-[1.5rem] bg-white p-3 shadow-pop ring-4 ring-white hover:ring-violet/40 hover:-translate-y-0.5 transition focus:outline-none focus-visible:ring-violet" type="button"><img src="assets/print/kitten.webp" alt="Kitten coloring page" width="320" height="400" loading="lazy" class="w-full aspect-[4/5] object-contain">
-       <span class="mt-2 block font-extrabold leading-tight">Kitten</span></button></li><li><button class="group block w-full h-full text-start rounded-[1.5rem] bg-white p-3 shadow-pop ring-4 ring-white hover:ring-violet/40 hover:-translate-y-0.5 transition focus:outline-none focus-visible:ring-violet" type="button"><img src="assets/print/turtle.webp" alt="Turtle coloring page" width="320" height="400" loading="lazy" class="w-full aspect-[4/5] object-contain">
-       <span class="mt-2 block font-extrabold leading-tight">Turtle</span></button></li><li><button class="group block w-full h-full text-start rounded-[1.5rem] bg-white p-3 shadow-pop ring-4 ring-white hover:ring-violet/40 hover:-translate-y-0.5 transition focus:outline-none focus-visible:ring-violet" type="button"><img src="assets/print/car.webp" alt="Car coloring page" width="320" height="400" loading="lazy" class="w-full aspect-[4/5] object-contain">
-       <span class="mt-2 block font-extrabold leading-tight">Car</span></button></li><li><button class="group block w-full h-full text-start rounded-[1.5rem] bg-white p-3 shadow-pop ring-4 ring-white hover:ring-violet/40 hover:-translate-y-0.5 transition focus:outline-none focus-visible:ring-violet" type="button"><img src="assets/print/apple.webp" alt="Apple coloring page" width="320" height="400" loading="lazy" class="w-full aspect-[4/5] object-contain">
-       <span class="mt-2 block font-extrabold leading-tight">Apple</span></button></li><li><button class="group block w-full h-full text-start rounded-[1.5rem] bg-white p-3 shadow-pop ring-4 ring-white hover:ring-violet/40 hover:-translate-y-0.5 transition focus:outline-none focus-visible:ring-violet" type="button"><img src="assets/print/banana.webp" alt="Banana coloring page" width="320" height="400" loading="lazy" class="w-full aspect-[4/5] object-contain">
-       <span class="mt-2 block font-extrabold leading-tight">Banana</span></button></li><li><button class="group block w-full h-full text-start rounded-[1.5rem] bg-white p-3 shadow-pop ring-4 ring-white hover:ring-violet/40 hover:-translate-y-0.5 transition focus:outline-none focus-visible:ring-violet" type="button"><img src="assets/print/pear.webp" alt="Pear coloring page" width="320" height="400" loading="lazy" class="w-full aspect-[4/5] object-contain">
-       <span class="mt-2 block font-extrabold leading-tight">Pear</span></button></li><li><button class="group block w-full h-full text-start rounded-[1.5rem] bg-white p-3 shadow-pop ring-4 ring-white hover:ring-violet/40 hover:-translate-y-0.5 transition focus:outline-none focus-visible:ring-violet" type="button"><img src="assets/print/strawberry.webp" alt="Strawberry coloring page" width="320" height="400" loading="lazy" class="w-full aspect-[4/5] object-contain">
-       <span class="mt-2 block font-extrabold leading-tight">Strawberry</span></button></li><li><button class="group block w-full h-full text-start rounded-[1.5rem] bg-white p-3 shadow-pop ring-4 ring-white hover:ring-violet/40 hover:-translate-y-0.5 transition focus:outline-none focus-visible:ring-violet" type="button"><img src="assets/print/ball.webp" alt="Ball coloring page" width="320" height="400" loading="lazy" class="w-full aspect-[4/5] object-contain">
-       <span class="mt-2 block font-extrabold leading-tight">Ball</span></button></li><li><button class="group block w-full h-full text-start rounded-[1.5rem] bg-white p-3 shadow-pop ring-4 ring-white hover:ring-violet/40 hover:-translate-y-0.5 transition focus:outline-none focus-visible:ring-violet" type="button"><img src="assets/print/star.webp" alt="Star coloring page" width="320" height="400" loading="lazy" class="w-full aspect-[4/5] object-contain">
-       <span class="mt-2 block font-extrabold leading-tight">Star</span></button></li></ul></div>
+       <span class="mt-2 block font-extrabold leading-tight">Rolly</span></button></li><li class="more"><button class="group block w-full h-full text-start rounded-[1.5rem] bg-white p-3 shadow-pop ring-4 ring-white hover:ring-violet/40 hover:-translate-y-0.5 transition focus:outline-none focus-visible:ring-violet" type="button"><img src="assets/print/blub.webp" alt="Blub coloring page" width="320" height="400" loading="lazy" class="w-full aspect-[4/5] object-contain">
+       <span class="mt-2 block font-extrabold leading-tight">Blub</span></button></li><li class="more"><button class="group block w-full h-full text-start rounded-[1.5rem] bg-white p-3 shadow-pop ring-4 ring-white hover:ring-violet/40 hover:-translate-y-0.5 transition focus:outline-none focus-visible:ring-violet" type="button"><img src="assets/print/lumi.webp" alt="Lumi coloring page" width="320" height="400" loading="lazy" class="w-full aspect-[4/5] object-contain">
+       <span class="mt-2 block font-extrabold leading-tight">Lumi</span></button></li><li class="more"><button class="group block w-full h-full text-start rounded-[1.5rem] bg-white p-3 shadow-pop ring-4 ring-white hover:ring-violet/40 hover:-translate-y-0.5 transition focus:outline-none focus-visible:ring-violet" type="button"><img src="assets/print/memo.webp" alt="Memo coloring page" width="320" height="400" loading="lazy" class="w-full aspect-[4/5] object-contain">
+       <span class="mt-2 block font-extrabold leading-tight">Memo</span></button></li><li class="more"><button class="group block w-full h-full text-start rounded-[1.5rem] bg-white p-3 shadow-pop ring-4 ring-white hover:ring-violet/40 hover:-translate-y-0.5 transition focus:outline-none focus-visible:ring-violet" type="button"><img src="assets/print/tonton.webp" alt="Tonton coloring page" width="320" height="400" loading="lazy" class="w-full aspect-[4/5] object-contain">
+       <span class="mt-2 block font-extrabold leading-tight">Tonton</span></button></li><li class="more"><button class="group block w-full h-full text-start rounded-[1.5rem] bg-white p-3 shadow-pop ring-4 ring-white hover:ring-violet/40 hover:-translate-y-0.5 transition focus:outline-none focus-visible:ring-violet" type="button"><img src="assets/print/dot.webp" alt="Dot coloring page" width="320" height="400" loading="lazy" class="w-full aspect-[4/5] object-contain">
+       <span class="mt-2 block font-extrabold leading-tight">Dot</span></button></li><li class="more"><button class="group block w-full h-full text-start rounded-[1.5rem] bg-white p-3 shadow-pop ring-4 ring-white hover:ring-violet/40 hover:-translate-y-0.5 transition focus:outline-none focus-visible:ring-violet" type="button"><img src="assets/print/miko.webp" alt="Miko coloring page" width="320" height="400" loading="lazy" class="w-full aspect-[4/5] object-contain">
+       <span class="mt-2 block font-extrabold leading-tight">Miko</span></button></li><li class="more"><button class="group block w-full h-full text-start rounded-[1.5rem] bg-white p-3 shadow-pop ring-4 ring-white hover:ring-violet/40 hover:-translate-y-0.5 transition focus:outline-none focus-visible:ring-violet" type="button"><img src="assets/print/kuku.webp" alt="Kuku coloring page" width="320" height="400" loading="lazy" class="w-full aspect-[4/5] object-contain">
+       <span class="mt-2 block font-extrabold leading-tight">Kuku</span></button></li><li class="more"><button class="group block w-full h-full text-start rounded-[1.5rem] bg-white p-3 shadow-pop ring-4 ring-white hover:ring-violet/40 hover:-translate-y-0.5 transition focus:outline-none focus-visible:ring-violet" type="button"><img src="assets/print/zippy.webp" alt="Zippy coloring page" width="320" height="400" loading="lazy" class="w-full aspect-[4/5] object-contain">
+       <span class="mt-2 block font-extrabold leading-tight">Zippy</span></button></li><li class="more"><button class="group block w-full h-full text-start rounded-[1.5rem] bg-white p-3 shadow-pop ring-4 ring-white hover:ring-violet/40 hover:-translate-y-0.5 transition focus:outline-none focus-visible:ring-violet" type="button"><img src="assets/print/pofi.webp" alt="Pofi coloring page" width="320" height="400" loading="lazy" class="w-full aspect-[4/5] object-contain">
+       <span class="mt-2 block font-extrabold leading-tight">Pofi</span></button></li><li class="more"><button class="group block w-full h-full text-start rounded-[1.5rem] bg-white p-3 shadow-pop ring-4 ring-white hover:ring-violet/40 hover:-translate-y-0.5 transition focus:outline-none focus-visible:ring-violet" type="button"><img src="assets/print/lulu.webp" alt="Lulu coloring page" width="320" height="400" loading="lazy" class="w-full aspect-[4/5] object-contain">
+       <span class="mt-2 block font-extrabold leading-tight">Lulu</span></button></li><li class="more"><button class="group block w-full h-full text-start rounded-[1.5rem] bg-white p-3 shadow-pop ring-4 ring-white hover:ring-violet/40 hover:-translate-y-0.5 transition focus:outline-none focus-visible:ring-violet" type="button"><img src="assets/print/mama_duck.webp" alt="Mama Duck coloring page" width="320" height="400" loading="lazy" class="w-full aspect-[4/5] object-contain">
+       <span class="mt-2 block font-extrabold leading-tight">Mama Duck</span></button></li><li class="more"><button class="group block w-full h-full text-start rounded-[1.5rem] bg-white p-3 shadow-pop ring-4 ring-white hover:ring-violet/40 hover:-translate-y-0.5 transition focus:outline-none focus-visible:ring-violet" type="button"><img src="assets/print/duckling_siblings.webp" alt="Duckling Siblings coloring page" width="320" height="400" loading="lazy" class="w-full aspect-[4/5] object-contain">
+       <span class="mt-2 block font-extrabold leading-tight">Duckling Siblings</span></button></li><li class="more"><button class="group block w-full h-full text-start rounded-[1.5rem] bg-white p-3 shadow-pop ring-4 ring-white hover:ring-violet/40 hover:-translate-y-0.5 transition focus:outline-none focus-visible:ring-violet" type="button"><img src="assets/print/farmer_ali.webp" alt="Farmer Ali coloring page" width="320" height="400" loading="lazy" class="w-full aspect-[4/5] object-contain">
+       <span class="mt-2 block font-extrabold leading-tight">Farmer Ali</span></button></li><li class="more"><button class="group block w-full h-full text-start rounded-[1.5rem] bg-white p-3 shadow-pop ring-4 ring-white hover:ring-violet/40 hover:-translate-y-0.5 transition focus:outline-none focus-visible:ring-violet" type="button"><img src="assets/print/tractor.webp" alt="Tractor coloring page" width="320" height="400" loading="lazy" class="w-full aspect-[4/5] object-contain">
+       <span class="mt-2 block font-extrabold leading-tight">Tractor</span></button></li><li class="more"><button class="group block w-full h-full text-start rounded-[1.5rem] bg-white p-3 shadow-pop ring-4 ring-white hover:ring-violet/40 hover:-translate-y-0.5 transition focus:outline-none focus-visible:ring-violet" type="button"><img src="assets/print/pompom.webp" alt="Pompom coloring page" width="320" height="400" loading="lazy" class="w-full aspect-[4/5] object-contain">
+       <span class="mt-2 block font-extrabold leading-tight">Pompom</span></button></li><li class="more"><button class="group block w-full h-full text-start rounded-[1.5rem] bg-white p-3 shadow-pop ring-4 ring-white hover:ring-violet/40 hover:-translate-y-0.5 transition focus:outline-none focus-visible:ring-violet" type="button"><img src="assets/print/mumu.webp" alt="Mumu coloring page" width="320" height="400" loading="lazy" class="w-full aspect-[4/5] object-contain">
+       <span class="mt-2 block font-extrabold leading-tight">Mumu</span></button></li><li class="more"><button class="group block w-full h-full text-start rounded-[1.5rem] bg-white p-3 shadow-pop ring-4 ring-white hover:ring-violet/40 hover:-translate-y-0.5 transition focus:outline-none focus-visible:ring-violet" type="button"><img src="assets/print/tula_and_the_chicks.webp" alt="Tula and the Chicks coloring page" width="320" height="400" loading="lazy" class="w-full aspect-[4/5] object-contain">
+       <span class="mt-2 block font-extrabold leading-tight">Tula and the Chicks</span></button></li><li class="more"><button class="group block w-full h-full text-start rounded-[1.5rem] bg-white p-3 shadow-pop ring-4 ring-white hover:ring-violet/40 hover:-translate-y-0.5 transition focus:outline-none focus-visible:ring-violet" type="button"><img src="assets/print/badi.webp" alt="Badi coloring page" width="320" height="400" loading="lazy" class="w-full aspect-[4/5] object-contain">
+       <span class="mt-2 block font-extrabold leading-tight">Badi</span></button></li><li class="more"><button class="group block w-full h-full text-start rounded-[1.5rem] bg-white p-3 shadow-pop ring-4 ring-white hover:ring-violet/40 hover:-translate-y-0.5 transition focus:outline-none focus-visible:ring-violet" type="button"><img src="assets/print/toby.webp" alt="Toby coloring page" width="320" height="400" loading="lazy" class="w-full aspect-[4/5] object-contain">
+       <span class="mt-2 block font-extrabold leading-tight">Toby</span></button></li><li class="more"><button class="group block w-full h-full text-start rounded-[1.5rem] bg-white p-3 shadow-pop ring-4 ring-white hover:ring-violet/40 hover:-translate-y-0.5 transition focus:outline-none focus-visible:ring-violet" type="button"><img src="assets/print/the_moon.webp" alt="The Moon coloring page" width="320" height="400" loading="lazy" class="w-full aspect-[4/5] object-contain">
+       <span class="mt-2 block font-extrabold leading-tight">The Moon</span></button></li><li class="more"><button class="group block w-full h-full text-start rounded-[1.5rem] bg-white p-3 shadow-pop ring-4 ring-white hover:ring-violet/40 hover:-translate-y-0.5 transition focus:outline-none focus-visible:ring-violet" type="button"><img src="assets/print/elephant.webp" alt="Elephant coloring page" width="320" height="400" loading="lazy" class="w-full aspect-[4/5] object-contain">
+       <span class="mt-2 block font-extrabold leading-tight">Elephant</span></button></li><li class="more"><button class="group block w-full h-full text-start rounded-[1.5rem] bg-white p-3 shadow-pop ring-4 ring-white hover:ring-violet/40 hover:-translate-y-0.5 transition focus:outline-none focus-visible:ring-violet" type="button"><img src="assets/print/flamingo.webp" alt="Flamingo coloring page" width="320" height="400" loading="lazy" class="w-full aspect-[4/5] object-contain">
+       <span class="mt-2 block font-extrabold leading-tight">Flamingo</span></button></li><li class="more"><button class="group block w-full h-full text-start rounded-[1.5rem] bg-white p-3 shadow-pop ring-4 ring-white hover:ring-violet/40 hover:-translate-y-0.5 transition focus:outline-none focus-visible:ring-violet" type="button"><img src="assets/print/kitten.webp" alt="Kitten coloring page" width="320" height="400" loading="lazy" class="w-full aspect-[4/5] object-contain">
+       <span class="mt-2 block font-extrabold leading-tight">Kitten</span></button></li><li class="more"><button class="group block w-full h-full text-start rounded-[1.5rem] bg-white p-3 shadow-pop ring-4 ring-white hover:ring-violet/40 hover:-translate-y-0.5 transition focus:outline-none focus-visible:ring-violet" type="button"><img src="assets/print/turtle.webp" alt="Turtle coloring page" width="320" height="400" loading="lazy" class="w-full aspect-[4/5] object-contain">
+       <span class="mt-2 block font-extrabold leading-tight">Turtle</span></button></li><li class="more"><button class="group block w-full h-full text-start rounded-[1.5rem] bg-white p-3 shadow-pop ring-4 ring-white hover:ring-violet/40 hover:-translate-y-0.5 transition focus:outline-none focus-visible:ring-violet" type="button"><img src="assets/print/car.webp" alt="Car coloring page" width="320" height="400" loading="lazy" class="w-full aspect-[4/5] object-contain">
+       <span class="mt-2 block font-extrabold leading-tight">Car</span></button></li><li class="more"><button class="group block w-full h-full text-start rounded-[1.5rem] bg-white p-3 shadow-pop ring-4 ring-white hover:ring-violet/40 hover:-translate-y-0.5 transition focus:outline-none focus-visible:ring-violet" type="button"><img src="assets/print/apple.webp" alt="Apple coloring page" width="320" height="400" loading="lazy" class="w-full aspect-[4/5] object-contain">
+       <span class="mt-2 block font-extrabold leading-tight">Apple</span></button></li><li class="more"><button class="group block w-full h-full text-start rounded-[1.5rem] bg-white p-3 shadow-pop ring-4 ring-white hover:ring-violet/40 hover:-translate-y-0.5 transition focus:outline-none focus-visible:ring-violet" type="button"><img src="assets/print/banana.webp" alt="Banana coloring page" width="320" height="400" loading="lazy" class="w-full aspect-[4/5] object-contain">
+       <span class="mt-2 block font-extrabold leading-tight">Banana</span></button></li><li class="more"><button class="group block w-full h-full text-start rounded-[1.5rem] bg-white p-3 shadow-pop ring-4 ring-white hover:ring-violet/40 hover:-translate-y-0.5 transition focus:outline-none focus-visible:ring-violet" type="button"><img src="assets/print/pear.webp" alt="Pear coloring page" width="320" height="400" loading="lazy" class="w-full aspect-[4/5] object-contain">
+       <span class="mt-2 block font-extrabold leading-tight">Pear</span></button></li><li class="more"><button class="group block w-full h-full text-start rounded-[1.5rem] bg-white p-3 shadow-pop ring-4 ring-white hover:ring-violet/40 hover:-translate-y-0.5 transition focus:outline-none focus-visible:ring-violet" type="button"><img src="assets/print/strawberry.webp" alt="Strawberry coloring page" width="320" height="400" loading="lazy" class="w-full aspect-[4/5] object-contain">
+       <span class="mt-2 block font-extrabold leading-tight">Strawberry</span></button></li><li class="more"><button class="group block w-full h-full text-start rounded-[1.5rem] bg-white p-3 shadow-pop ring-4 ring-white hover:ring-violet/40 hover:-translate-y-0.5 transition focus:outline-none focus-visible:ring-violet" type="button"><img src="assets/print/ball.webp" alt="Ball coloring page" width="320" height="400" loading="lazy" class="w-full aspect-[4/5] object-contain">
+       <span class="mt-2 block font-extrabold leading-tight">Ball</span></button></li><li class="more"><button class="group block w-full h-full text-start rounded-[1.5rem] bg-white p-3 shadow-pop ring-4 ring-white hover:ring-violet/40 hover:-translate-y-0.5 transition focus:outline-none focus-visible:ring-violet" type="button"><img src="assets/print/star.webp" alt="Star coloring page" width="320" height="400" loading="lazy" class="w-full aspect-[4/5] object-contain">
+       <span class="mt-2 block font-extrabold leading-tight">Star</span></button></li><li class="all-li"><button type="button" class="online-tile more-tile"><span class="stack" aria-hidden="true"><img src="assets/print/blub.webp" alt="" width="320" height="400" loading="lazy"><img src="assets/print/lumi.webp" alt="" width="320" height="400" loading="lazy"><img src="assets/print/memo.webp" alt="" width="320" height="400" loading="lazy"></span><span>All 35 pages</span></button></li></ul></div>
   </div>
 </section>
 
@@ -673,37 +688,13 @@
           <svg viewBox="0 0 24 24" class="w-6 h-6" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1-5.8 3.1z"/></svg>
           <span data-i18n="cta_watch">Watch on YouTube</span>
         </a>
-<ul id="channelGrid" class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"><li class="relative flex items-center gap-4 rounded-[1.75rem] bg-white p-4 shadow-pop ring-4" style="--tw-ring-color: #3DB8F5;">
+<ul id="channelGrid" class="mt-8 flex flex-wrap justify-center gap-4"><li class="relative w-full sm:w-[23rem] flex items-center gap-4 rounded-[1.75rem] bg-white p-4 shadow-pop ring-4" style="--tw-ring-color: #3DB8F5;">
       <span class="shrink-0 w-16 h-16 rounded-full p-1" style="background:#3DB8F5"><img src="assets/brand/bear-round.webp" alt="" width="64" height="64" loading="lazy" class="w-full h-full rounded-full object-cover"></span>
       <span class="min-w-0">
         <span class="block text-sm font-extrabold" style="color:#3DB8F5" lang="en">English · Your language</span>
         <span class="block font-display font-extrabold text-lg leading-tight" lang="en" dir="ltr">Bailabu Island – Kids Songs</span>
         <span class="block text-sm font-semibold text-ink/50" dir="ltr">@bailabuisland</span>
-      </span><a href="https://www.youtube.com/@bailabuisland?sub_confirmation=1" target="_blank" rel="noopener" data-count="subscribe-en" class="ms-auto shrink-0 rounded-full bg-berry px-4 py-2 font-extrabold text-white shadow-pop hover:-translate-y-0.5 transition focus:outline-none focus-visible:ring-4 focus-visible:ring-berry/40">Subscribe</a></li><li class="relative flex items-center gap-4 rounded-[1.75rem] bg-white p-4 shadow-pop ring-2 ring-white">
-      <span class="shrink-0 w-16 h-16 rounded-full p-1" style="background:#FF6F91"><img src="assets/brand/bear-round.webp" alt="" width="64" height="64" loading="lazy" class="w-full h-full rounded-full object-cover"></span>
-      <span class="min-w-0">
-        <span class="block text-sm font-extrabold" style="color:#FF6F91" lang="es">Español</span>
-        <span class="block font-display font-extrabold text-lg leading-tight" lang="es" dir="ltr">Isla Bailabú – Canciones Infantiles</span>
-        <span class="block text-sm font-semibold text-ink/50" dir="ltr">@islabailabu</span>
-      </span><span class="ms-auto shrink-0 rounded-full bg-ink/5 px-3 py-1.5 text-sm font-extrabold text-ink/50">Coming soon</span></li><li class="relative flex items-center gap-4 rounded-[1.75rem] bg-white p-4 shadow-pop ring-2 ring-white">
-      <span class="shrink-0 w-16 h-16 rounded-full p-1" style="background:#5CC85A"><img src="assets/brand/bear-round.webp" alt="" width="64" height="64" loading="lazy" class="w-full h-full rounded-full object-cover"></span>
-      <span class="min-w-0">
-        <span class="block text-sm font-extrabold" style="color:#5CC85A" lang="de">Deutsch</span>
-        <span class="block font-display font-extrabold text-lg leading-tight" lang="de" dir="ltr">Bailabu Insel – Kinderlieder</span>
-        <span class="block text-sm font-semibold text-ink/50" dir="ltr">@bailabuinsel</span>
-      </span><span class="ms-auto shrink-0 rounded-full bg-ink/5 px-3 py-1.5 text-sm font-extrabold text-ink/50">Coming soon</span></li><li class="relative flex items-center gap-4 rounded-[1.75rem] bg-white p-4 shadow-pop ring-2 ring-white">
-      <span class="shrink-0 w-16 h-16 rounded-full p-1" style="background:#FFC83D"><img src="assets/brand/bear-round.webp" alt="" width="64" height="64" loading="lazy" class="w-full h-full rounded-full object-cover"></span>
-      <span class="min-w-0">
-        <span class="block text-sm font-extrabold" style="color:#FFC83D" lang="pt">Português</span>
-        <span class="block font-display font-extrabold text-lg leading-tight" lang="pt" dir="ltr">Ilha Bailabu – Músicas Infantis</span>
-        <span class="block text-sm font-semibold text-ink/50" dir="ltr">@ilhabailabu</span>
-      </span><span class="ms-auto shrink-0 rounded-full bg-ink/5 px-3 py-1.5 text-sm font-extrabold text-ink/50">Coming soon</span></li><li class="relative flex items-center gap-4 rounded-[1.75rem] bg-white p-4 shadow-pop ring-2 ring-white">
-      <span class="shrink-0 w-16 h-16 rounded-full p-1" style="background:#8E6CF0"><img src="assets/brand/bear-round.webp" alt="" width="64" height="64" loading="lazy" class="w-full h-full rounded-full object-cover"></span>
-      <span class="min-w-0">
-        <span class="block text-sm font-extrabold" style="color:#8E6CF0" lang="ar">العربية</span>
-        <span class="block font-display font-extrabold text-lg leading-tight" lang="ar" dir="rtl">جزيرة بايلابو – أغاني الأطفال</span>
-        <span class="block text-sm font-semibold text-ink/50" dir="ltr">@jazeerabailabu</span>
-      </span><span class="ms-auto shrink-0 rounded-full bg-ink/5 px-3 py-1.5 text-sm font-extrabold text-ink/50">Coming soon</span></li><li class="relative flex items-center gap-4 rounded-[1.75rem] bg-white p-4 shadow-pop ring-2 ring-white">
+      </span><a href="https://www.youtube.com/@bailabuisland?sub_confirmation=1" target="_blank" rel="noopener" data-count="subscribe-en" class="ms-auto shrink-0 rounded-full bg-berry px-4 py-2 font-extrabold text-white shadow-pop hover:-translate-y-0.5 transition focus:outline-none focus-visible:ring-4 focus-visible:ring-berry/40">Subscribe</a></li><li class="relative w-full sm:w-[23rem] flex items-center gap-4 rounded-[1.75rem] bg-white p-4 shadow-pop ring-2 ring-white">
       <span class="shrink-0 w-16 h-16 rounded-full p-1" style="background:#F6A23A"><img src="assets/brand/badge-tr.webp" alt="" width="64" height="64" loading="lazy" class="w-full h-full rounded-full object-cover"></span>
       <span class="min-w-0">
         <span class="block text-sm font-extrabold" style="color:#F6A23A" lang="tr">Türkçe</span>
@@ -917,7 +908,7 @@ CAST.forEach(c => { if (c.id !== "renkli") OBJ[c.id] = { kind: "animal", cast: c
 OBJ.renkli = { kind: "toy", cast: CAST.find(c => c.id === "renkli") };
 
 // Everything on the channels, in display order: one entry per video, whatever the format.
-// cat: filter tab (CATS). tag: label on the card. trArt: the card image has text, a -tr.webp variant exists.
+// cat: video row (ROWS). tag: label on the card. trArt: the card image has text, a -tr.webp variant exists.
 // live: channel codes where the video is online (cards elsewhere show "Coming soon"). Add the code when a video goes public.
 // yt: YouTube video ID per channel code; the card opens the video, otherwise a search on the channel.
 const VIDEOS = [
@@ -979,14 +970,6 @@ const VIDEOS = [
   { id: "cucu",     cat: "song",    tag: "singalong", t: { en: "Peekaboo, Sang the Little Frog", es: "Cucú, cantaba la rana", de: "Kuckuck, sang der kleine Frosch", pt: "Cucu, Cantava a Rãzinha", ar: "كوكو، غنّت الضفدعة الصغيرة", tr: "Ce-ee, Dedi Kurbağa" } },
 ];
 // filter tabs; hash = deep link (bailabu.com/#quiz), the anchors sit at the top of the videos section
-const CATS = [
-  { id: "all",     icon: "✨" },
-  { id: "song",    icon: "🎵", hash: "songs" },
-  { id: "lullaby", icon: "🌙", hash: "lullabies" },
-  { id: "quiz",    icon: "🧩", hash: "quiz" },
-  { id: "book",    icon: "📖", hash: "books" },
-  { id: "story",   icon: "🔍", hash: "tales" },
-];
 // Imprint (§ 5 DDG): fill in to show it in the legal dialog, e.g. { name: "", street: "", city: "", email: "" }
 const IMPRINT = null;
 // Contact form: Web3Forms access key (web3forms.com) of the channel mailbox; the address itself never appears on the page. Empty = no Contact button.
@@ -1048,8 +1031,8 @@ en: {
   cta_watch: "Watch on YouTube", cta_play: "Let's play!", all_games: "All games", play_btn: "Play", back_home: "Home",
   friends_title: "Meet the island friends", friends_text: "Tap a friend to say hello!", hello: "Hello", v_hello: "Hello! Welcome to Bailabu Island! Tap a picture!", v_pick: "Pick a game!", v_hi: "Hi! I'm {n}!", see_all: "See all", more_right: "More",
   videos_title: "Videos for little ones", videos_text: "Songs, lullabies, quiz games, picture books and stories. Pick what fits the moment!",
-  videos_badge: "New videos on the way", videos_lang: "EN on a picture means the video is in English. More languages are on the way.", watch: "Watch",
-  cat_all: "All", cat_song: "Songs", cat_lullaby: "Lullabies", cat_quiz: "Quiz & games", cat_book: "Picture books", cat_story: "Stories",
+  videos_badge: "New videos on the way", videos_lang: "EN on a picture means the video is in English.", watch: "Watch",
+  cat_all: "All", cat_song: "Songs", cat_lullaby: "Lullabies", cat_music: "Songs & lullabies", all_prints: "All {n} pages", cat_quiz: "Quiz & games", cat_book: "Picture books", cat_story: "Stories",
   tag_dance: "Dance", tag_singalong: "Sing-along", tag_counting: "Counting", tag_letters: "Letters", tag_colors: "Colors", tag_farm: "Farm animals", tag_lullaby: "Lullaby", tag_quiz: "Quiz", tag_book: "Picture book", tag_story: "Story",
   say_again: "Hear it again",
   play_title: "Games & riddles", play_text: "Little games for little hands – no reading needed. Just tap!",
@@ -1110,8 +1093,8 @@ de: {
   cta_watch: "Auf YouTube ansehen", cta_play: "Los, spielen!", all_games: "Alle Spiele", play_btn: "Spielen", back_home: "Startseite",
   friends_title: "Das sind die Inselfreunde", friends_text: "Tippe auf einen Freund und sag Hallo!", hello: "Hallo", v_hello: "Hallo! Willkommen auf der Bailabu-Insel! Tipp auf ein Bild!", v_pick: "Such dir ein Spiel aus!", v_hi: "Hallo! Ich bin {n}!", see_all: "Alle ansehen", more_right: "Mehr",
   videos_title: "Videos für die Kleinsten", videos_text: "Lieder, Schlaflieder, Ratespiele, Bilderbücher und Geschichten. Such aus, was gerade passt!",
-  videos_badge: "Neue Videos sind unterwegs", videos_lang: "EN auf dem Bild bedeutet: Das Video ist auf Englisch. Weitere Sprachen sind unterwegs.", watch: "Ansehen",
-  cat_all: "Alle", cat_song: "Lieder", cat_lullaby: "Schlaflieder", cat_quiz: "Rätsel & Spiele", cat_book: "Bilderbücher", cat_story: "Geschichten",
+  videos_badge: "Neue Videos sind unterwegs", videos_lang: "EN auf dem Bild bedeutet: Das Video ist auf Englisch.", watch: "Ansehen",
+  cat_all: "Alle", cat_song: "Lieder", cat_lullaby: "Schlaflieder", cat_music: "Lieder & Schlaflieder", all_prints: "Alle {n} Bilder", cat_quiz: "Rätsel & Spiele", cat_book: "Bilderbücher", cat_story: "Geschichten",
   tag_dance: "Tanzen", tag_singalong: "Mitsingen", tag_counting: "Zählen", tag_letters: "Buchstaben", tag_colors: "Farben", tag_farm: "Bauernhof", tag_lullaby: "Schlaflied", tag_quiz: "Rätsel", tag_book: "Bilderbuch", tag_story: "Geschichte",
   say_again: "Nochmal hören",
   play_title: "Spiele & Rätsel", play_text: "Kleine Spiele für kleine Hände – ganz ohne Lesen. Einfach tippen!",
@@ -1172,8 +1155,8 @@ es: {
   cta_watch: "Ver en YouTube", cta_play: "¡A jugar!", all_games: "Todos los juegos", play_btn: "Jugar", back_home: "Inicio",
   friends_title: "Conoce a los amigos de la isla", friends_text: "¡Toca a un amigo para saludar!", hello: "¡Hola", v_hello: "¡Hola! ¡Bienvenido a la Isla Bailabú! ¡Toca un dibujo!", v_pick: "¡Elige un juego!", v_hi: "¡Hola! ¡Soy {n}!", see_all: "Ver todo", more_right: "Más",
   videos_title: "Videos para los más pequeños", videos_text: "Canciones, canciones de cuna, juegos de adivinanzas, libros ilustrados y cuentos. ¡Elige lo que mejor te venga!",
-  videos_badge: "Más videos en camino", videos_lang: "EN en la imagen significa que el video está en inglés. Pronto habrá más idiomas.", watch: "Ver",
-  cat_all: "Todos", cat_song: "Canciones", cat_lullaby: "Canciones de cuna", cat_quiz: "Adivinanzas y juegos", cat_book: "Libros ilustrados", cat_story: "Cuentos",
+  videos_badge: "Más videos en camino", videos_lang: "EN en la imagen significa que el video está en inglés.", watch: "Ver",
+  cat_all: "Todos", cat_song: "Canciones", cat_lullaby: "Canciones de cuna", cat_music: "Canciones y nanas", all_prints: "Las {n} láminas", cat_quiz: "Adivinanzas y juegos", cat_book: "Libros ilustrados", cat_story: "Cuentos",
   tag_dance: "Baile", tag_singalong: "Para cantar", tag_counting: "Contar", tag_letters: "Letras", tag_colors: "Colores", tag_farm: "Granja", tag_lullaby: "Canción de cuna", tag_quiz: "Adivinanza", tag_book: "Libro ilustrado", tag_story: "Cuento",
   say_again: "Escuchar otra vez",
   play_title: "Juegos y adivinanzas", play_text: "Juegos pequeños para manos pequeñas, sin necesidad de leer. ¡Solo toca!",
@@ -1234,8 +1217,8 @@ pt: {
   cta_watch: "Assistir no YouTube", cta_play: "Vamos brincar!", all_games: "Todos os jogos", play_btn: "Jogar", back_home: "Início",
   friends_title: "Conheça os amigos da ilha", friends_text: "Toque em um amigo para dizer oi!", hello: "Oi", v_hello: "Olá! Bem-vindo à Ilha Bailabu! Toque em uma figura!", v_pick: "Escolha um jogo!", v_hi: "Oi! Meu nome é {n}!", see_all: "Ver tudo", more_right: "Mais",
   videos_title: "Vídeos para os pequenos", videos_text: "Músicas, canções de ninar, jogos de perguntas, livros ilustrados e histórias. Escolha o que combina com o momento!",
-  videos_badge: "Mais vídeos a caminho", videos_lang: "EN na imagem significa que o vídeo está em inglês. Mais idiomas a caminho.", watch: "Assistir",
-  cat_all: "Todos", cat_song: "Músicas", cat_lullaby: "Canções de ninar", cat_quiz: "Quiz e jogos", cat_book: "Livros ilustrados", cat_story: "Histórias",
+  videos_badge: "Mais vídeos a caminho", videos_lang: "EN na imagem significa que o vídeo está em inglês.", watch: "Assistir",
+  cat_all: "Todos", cat_song: "Músicas", cat_lullaby: "Canções de ninar", cat_music: "Músicas e canções de ninar", all_prints: "Todas as {n} páginas", cat_quiz: "Quiz e jogos", cat_book: "Livros ilustrados", cat_story: "Histórias",
   tag_dance: "Dança", tag_singalong: "Cante junto", tag_counting: "Contar", tag_letters: "Letras", tag_colors: "Cores", tag_farm: "Fazenda", tag_lullaby: "Canção de ninar", tag_quiz: "Quiz", tag_book: "Livro ilustrado", tag_story: "História",
   say_again: "Ouvir de novo",
   play_title: "Jogos e charadas", play_text: "Joguinhos para mãozinhas – não precisa saber ler. É só tocar!",
@@ -1296,8 +1279,8 @@ tr: {
   cta_watch: "YouTube'da izle", cta_play: "Hadi oynayalım!", all_games: "Tüm oyunlar", play_btn: "Oyna", back_home: "Ana sayfa",
   friends_title: "Adanın arkadaşlarıyla tanış", friends_text: "Merhaba demek için bir arkadaşa dokun!", hello: "Merhaba", v_hello: "Merhaba! Tontiş Ada'ya hoş geldin! Bir resme dokun!", v_pick: "Bir oyun seç!", v_hi: "Merhaba! Ben {n}!", see_all: "Tümünü gör", more_right: "Daha fazla",
   videos_title: "Küçükler için videolar", videos_text: "Şarkılar, ninniler, bilgi oyunları, resimli kitaplar ve hikâyeler. O ana en uygun olanı seçin!",
-  videos_badge: "Yeni videolar yolda", videos_lang: "Resimdeki EN, videonun İngilizce olduğunu gösterir. Yeni diller yolda.", watch: "İzle",
-  cat_all: "Hepsi", cat_song: "Şarkılar", cat_lullaby: "Ninniler", cat_quiz: "Bilgi oyunları", cat_book: "Resimli kitaplar", cat_story: "Hikâyeler",
+  videos_badge: "Yeni videolar yolda", videos_lang: "Resimdeki EN, videonun İngilizce olduğunu gösterir.", watch: "İzle",
+  cat_all: "Hepsi", cat_song: "Şarkılar", cat_lullaby: "Ninniler", cat_music: "Şarkılar ve ninniler", all_prints: "Tüm sayfalar ({n})", cat_quiz: "Bilgi oyunları", cat_book: "Resimli kitaplar", cat_story: "Hikâyeler",
   tag_dance: "Dans", tag_singalong: "Birlikte söyle", tag_counting: "Sayılar", tag_letters: "Harfler", tag_colors: "Renkler", tag_farm: "Çiftlik", tag_lullaby: "Ninni", tag_quiz: "Oyun", tag_book: "Resimli kitap", tag_story: "Hikâye",
   say_again: "Tekrar dinle",
   play_title: "Oyunlar ve bilmeceler", play_text: "Küçük eller için küçük oyunlar – okumaya gerek yok. Sadece dokun!",
@@ -1358,8 +1341,8 @@ ar: {
   cta_watch: "شاهِدْ على يوتيوب", cta_play: "هيّا نلعب!", all_games: "كل الألعاب", play_btn: "العب", back_home: "الرئيسية",
   friends_title: "تعرَّفْ على أصدقاء الجزيرة", friends_text: "المسْ صديقًا لتقول له: مرحبًا!", hello: "مرحبًا", v_hello: "مرحبًا! أهلًا بك في جزيرة بايلابو! المسْ صورة!", v_pick: "اخترْ لعبة!", v_hi: "مرحبًا! أنا {n}!", see_all: "عرض الكل", more_right: "المزيد",
   videos_title: "فيديوهات للصغار", videos_text: "أغانٍ وتهويدات وألعاب أسئلة وكتب مصوّرة وقصص. اختاروا ما يناسبكم!",
-  videos_badge: "فيديوهات جديدة في الطريق", videos_lang: "يعني EN على الصورة أن الفيديو باللغة الإنجليزية. لغات أخرى في الطريق.", watch: "شاهِدْ",
-  cat_all: "الكل", cat_song: "أغانٍ", cat_lullaby: "تهويدات", cat_quiz: "مسابقات وألعاب", cat_book: "كتب مصوّرة", cat_story: "قصص",
+  videos_badge: "فيديوهات جديدة في الطريق", videos_lang: "يعني EN على الصورة أن الفيديو باللغة الإنجليزية.", watch: "شاهِدْ",
+  cat_all: "الكل", cat_song: "أغانٍ", cat_lullaby: "تهويدات", cat_music: "أغانٍ وتهويدات", all_prints: "كل الصفحات ({n})", cat_quiz: "مسابقات وألعاب", cat_book: "كتب مصوّرة", cat_story: "قصص",
   tag_dance: "رقص", tag_singalong: "غناء جماعي", tag_counting: "العدّ", tag_letters: "الحروف", tag_colors: "الألوان", tag_farm: "المزرعة", tag_lullaby: "تهويدة", tag_quiz: "مسابقة", tag_book: "كتاب مصوّر", tag_story: "قصة",
   say_again: "استمعْ مرة أخرى",
   play_title: "ألعاب وألغاز", play_text: "ألعاب صغيرة للأيدي الصغيرة، بلا حاجة إلى القراءة. المسْ فقط!",
@@ -1597,9 +1580,9 @@ function renderFriends() {
 function renderColoring() {
   const ul = $("#coloringGrid"); ul.innerHTML = "";
   ul.appendChild(el("li", "", `<a href="#color-online" class="online-tile" data-say="nav_coloring"><img src="assets/chars/ball_blue.webp" alt="" width="360" height="360" loading="lazy"><span>${esc(t("online_color"))}</span></a>`));
-  PRINTS.forEach(([id, names]) => {
+  PRINTS.forEach(([id, names], i) => {
     const name = names[lang] || names.all;
-    const li = el("li");
+    const li = el("li", i < PRINT_FEATURED ? "" : "more");
     const b = el("button", "group block w-full h-full text-start rounded-[1.5rem] bg-white p-3 shadow-pop ring-4 ring-white hover:ring-violet/40 hover:-translate-y-0.5 transition focus:outline-none focus-visible:ring-violet",
       `<img src="assets/print/${id}.webp" alt="${esc(t("coloring_alt").replace("{n}", name))}" width="320" height="400" loading="lazy" class="w-full aspect-[4/5] object-contain">
        <span class="mt-2 block font-extrabold leading-tight">${esc(name)}</span>`);
@@ -1607,8 +1590,13 @@ function renderColoring() {
     b.addEventListener("click", () => openPrint(id, name));
     li.appendChild(b); ul.appendChild(li);
   });
+  ul.classList.remove("all");
+  const more = el("li", "all-li", `<button type="button" class="online-tile more-tile"><span class="stack" aria-hidden="true">${PRINTS.slice(PRINT_FEATURED, PRINT_FEATURED + 3).map(([id]) => `<img src="assets/print/${id}.webp" alt="" width="320" height="400" loading="lazy">`).join("")}</span><span>${esc(t("all_prints").replace("{n}", num(PRINTS.length)))}</span></button>`);
+  $("button", more).addEventListener("click", () => { ul.classList.add("all"); sfx("pop"); const f = $("li.more button", ul); if (f) f.focus({ preventScroll: true }); });
+  ul.appendChild(more);
   shelves();
 }
+const PRINT_FEATURED = 4;   // homepage preview: the first pages of PRINTS (main characters); the rest unfolds on "All pages"
 const printDlg = $("#printDlg");
 // PDF names as _pipeline/build_coloring_book.py writes them; tools/build_prints.py gives the Arabic ones the English page id
 const PRINT_SUFFIX = { tr: "boyama", en: "coloring", es: "colorear", de: "ausmalbild", pt: "colorir", ar: "talween" };
@@ -1641,11 +1629,11 @@ function videoChannel(s) {
 const cardArt = s => `assets/songs/${s.id}${s.trArt && lang === "tr" ? "-tr" : ""}.webp`;
 // One swipe row per format in this order (stories, quizzes and picture books lead, songs last). Row ids are the old deep links.
 const ROWS = [
-  { cat: "story", id: "stories", anchor: "tales", bg: "#FFE3EA" },
-  { cat: "quiz", id: "quiz", bg: "#EEE8FF" },
-  { cat: "book", id: "books", bg: "#E2F7E1" },
-  { cat: "song", id: "songs", bg: "#FFF4D6" },
-  { cat: "lullaby", id: "lullabies", bg: "#DDF3FF" },
+  { cats: ["story"], key: "story", id: "stories", anchor: "tales", host: "bailabu_bear", bg: "#FFE3EA" },
+  { cats: ["quiz"], key: "quiz", id: "quiz", host: "kuku", bg: "#EEE8FF" },
+  { cats: ["book"], key: "book", id: "books", host: "findik", bg: "#E2F7E1" },
+  // one music row (2026-12-09): songs first, then lullabies; #lullabies stays a deep link into it
+  { cats: ["song", "lullaby"], key: "music", id: "songs", anchor: "lullabies", host: "star_yellow", bg: "#FFF4D6" },
 ];
 function videoCard(s) {
   const ch = videoChannel(s);
@@ -1672,15 +1660,14 @@ function renderVideos() {
   const box = $("#videoShelves"); box.innerHTML = "";
   let foreign = false;
   ROWS.forEach(r => {
-    const live = VIDEOS.filter(s => s.cat === r.cat && videoChannel(s));
-    if (!live.length && r.cat !== "story") return;
-    const cat = CATS.find(c => c.id === r.cat);
+    const live = r.cats.flatMap(c => VIDEOS.filter(s => s.cat === c && videoChannel(s)));
+    if (!live.length && r.key !== "story") return;
     const block = el("div", "scroll-mt-24", `${r.anchor ? `<span id="${r.anchor}" class="block scroll-mt-24"></span>` : ""}
-      <h3 class="row-title"><span class="ico" style="background:${r.bg}" aria-hidden="true">${cat.icon}</span><span>${esc(t("cat_" + r.cat))}</span></h3>
+      <h3 class="row-title"><span class="ico" style="background:${r.bg}" aria-hidden="true"><img src="assets/chars/${r.host}.webp" alt="" width="96" height="96" class="host"></span><span>${esc(t("cat_" + r.key))}</span></h3>
       <div class="shelf"><ul class="shelf-row video-row"></ul></div>`);
     block.id = r.id;
     const ul = $("ul", block);
-    if (r.cat === "story") ul.appendChild(el("li", "h-full", `<button type="button" id="openStory" class="story-tile group focus:outline-none focus-visible:ring-4 focus-visible:ring-coral">
+    if (r.key === "story") ul.appendChild(el("li", "h-full", `<button type="button" id="openStory" class="story-tile group focus:outline-none focus-visible:ring-4 focus-visible:ring-coral">
         <span class="relative block overflow-hidden"><img src="assets/story/cake-09.webp" alt="" width="1280" height="720" loading="lazy" draggable="false" class="w-full aspect-video object-cover group-hover:scale-105 transition duration-300">
         <span class="absolute bottom-3 start-3 inline-flex items-center gap-2 rounded-full bg-coral px-4 py-2 font-extrabold text-white shadow-pop"><span aria-hidden="true">📖</span>${esc(t("open_book"))}</span></span>
         <span class="block p-4 font-display font-extrabold text-lg leading-tight">${esc(t("story1_title"))}</span></button>`));
@@ -1732,9 +1719,10 @@ function renderChannels() {
   const order = [lang, ...LANGS.filter(c => c !== lang)];
   order.forEach(code => {
     const c = CHANNELS.find(x => x.code === code);
+    if (!c || !c.live) return;   // only live channels (2026-12-09): no "Coming soon" cards
     const mine = code === lang;
     const badge = code === "tr" ? "badge-tr" : "bear-round";
-    const li = el("li", `relative flex items-center gap-4 rounded-[1.75rem] bg-white p-4 shadow-pop ${mine ? "ring-4" : "ring-2 ring-white"}`);
+    const li = el("li", `relative w-full sm:w-[23rem] flex items-center gap-4 rounded-[1.75rem] bg-white p-4 shadow-pop ${mine ? "ring-4" : "ring-2 ring-white"}`);
     if (mine) li.style.setProperty("--tw-ring-color", c.color);
     li.innerHTML = `
       <span class="shrink-0 w-16 h-16 rounded-full p-1" style="background:${c.color}"><img src="assets/brand/${badge}.webp" alt="" width="64" height="64" loading="lazy" class="w-full h-full rounded-full object-cover"></span>
@@ -1928,6 +1916,8 @@ document.addEventListener("click", e => {
   greeted = true;
   if (!e.target.closest("a, button, input, select, textarea, dialog")) say("v_hello", 80);
 });
+
+$("#heroArt").addEventListener("click", () => { sfx("pop"); say("hi_bailabu_bear", 80); });
 
 /* Swipe rows: arrow buttons (mouse devices) scroll about one screen of tiles; they hide at either end. */
 const ARROW = '<svg viewBox="0 0 24 24" class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
