@@ -73,6 +73,8 @@ song "Geschichten/episodes/W03_Ay_Kim_Isirdi/lang/en/output/thumbnail.en.jpg" mo
 song "Geschichten/episodes/W03_Ay_Kim_Isirdi/lang/tr/output/thumbnail.tr.jpg" moonbite-tr
 song "Geschichten/episodes/W04_Dondurmam_Nereye_Gitti/lang/en/output/thumbnail.en.jpg" icecream
 song "Geschichten/episodes/W04_Dondurmam_Nereye_Gitti/lang/tr/output/thumbnail.tr.jpg" icecream-tr
+song "Geschichten/episodes/W07_Neden_Hapsiririz/lang/en/output/thumbnail.en.jpg" sneeze
+song "Geschichten/episodes/W07_Neden_Hapsiririz/lang/tr/output/thumbnail.tr.jpg" sneeze-tr
 song "Geschichten/episodes/K05_Acil_Sofram/lang/en/output/thumbnail.en.jpg" sofra
 song "Geschichten/episodes/K05_Acil_Sofram/lang/tr/output/thumbnail.tr.jpg" sofra-tr
 song "_shared/thumbnails/raw/K06.png" yogurt   # TR only: no EN thumbnail, the raw hero art serves the other languages
