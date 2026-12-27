@@ -98,6 +98,7 @@ song "_shared/thumbnails/raw/E09.png" brave
 song "_shared/thumbnails/raw/E10.png" booboo
 song "_shared/thumbnails/raw/E11.png" notyet
 song "_shared/thumbnails/raw/E12.png" carfactory
+song "_shared/thumbnails/raw/E13.png" lemonade
 song "Tontis Ada/episodes/E01_Gokkusagi/images/final/T01.png" rainbow
 
 # story: Memo & Tonton E01 (raw 3:2 → 16:9), newest variant wins
