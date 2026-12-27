@@ -1,7 +1,7 @@
 # Bailabu – bailabu.com
 
 Landing page for the Bailabu kids channels (EN · ES · DE · PT-BR · AR) and the Turkish sister channel Tontiş Ada.
-One static `index.html` (semantic HTML5, vanilla JS) + compiled Tailwind `assets/site.css`, hosted on GitHub Pages. **After every change to `index.html`: `bash tools/build_page.sh`** (Tailwind build + static English lists for crawlers; needs node + Edge). Third-party requests: only the visitor count to GoatCounter (once `STATS_SITE` is set) and the contact form to Web3Forms when sent.
+One static `index.html` (semantic HTML5, vanilla JS) + compiled Tailwind `assets/site.css`, hosted on Cloudflare Pages (project `bailabu`, deploys on every push to `main`). `_headers` = security headers (HSTS, CSP, framing, permissions), `404.html` = page for unknown addresses. **A new outside host (fetch, image, video embed) must be added to the CSP in `_headers`, otherwise browsers block it.** **After every change to `index.html`: `bash tools/build_page.sh`** (Tailwind build + static English lists for crawlers; needs node + Edge). Third-party requests: only the visitor count to GoatCounter (once `STATS_SITE` is set) and the contact form to Web3Forms when sent.
 
 ## What's on the page
 - **Language**: saved choice → browser language (`navigator.languages`) → English. All public links are plain `https://bailabu.com`. `?lang=xx` remains for search engines (hreflang, sitemap) and already published links: it wins over the rest, is saved as the choice and is removed from the address bar. Arabic switches to RTL (font Baloo Bhaijaan 2, Eastern Arabic digits).
@@ -31,7 +31,7 @@ One static `index.html` (semantic HTML5, vanilla JS) + compiled Tailwind `assets
 - Assets are built from the YouTube project folders: `bash tools/build_assets.sh` (needs ffmpeg + uv).
 
 ## Domain
-`CNAME` = bailabu.com. DNS (Cloudflare): `A @ 185.199.108.153 / .109.153 / .110.153 / .111.153` (DNS only, grey cloud) and `CNAME www metine44.github.io`. Then GitHub → Settings → Pages → "Enforce HTTPS".
+bailabu.com and www are custom domains of the Cloudflare Pages project (Cloudflare dashboard → Workers & Pages → `bailabu`); HTTP redirects to HTTPS there. The `CNAME` file and GitHub Pages are leftovers of the old hosting.
 
 - 2026-12-06: Kıpır / Finny song catalog entry and shared key art added (`finny`); stays hidden until a language is public (`live` empty).
 
