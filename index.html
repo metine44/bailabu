@@ -15,12 +15,13 @@
 <meta property="og:image" content="https://bailabu.com/assets/brand/og.jpg">
 <meta property="og:url" content="https://bailabu.com/">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="alternate" hreflang="en" href="https://bailabu.com/?lang=en">
-<link rel="alternate" hreflang="es" href="https://bailabu.com/?lang=es">
-<link rel="alternate" hreflang="de" href="https://bailabu.com/?lang=de">
-<link rel="alternate" hreflang="pt" href="https://bailabu.com/?lang=pt">
-<link rel="alternate" hreflang="ar" href="https://bailabu.com/?lang=ar">
-<link rel="alternate" hreflang="tr" href="https://bailabu.com/?lang=tr">
+<link rel="canonical" href="https://bailabu.com/">
+<link rel="alternate" hreflang="en" href="https://bailabu.com/">
+<link rel="alternate" hreflang="es" href="https://bailabu.com/es">
+<link rel="alternate" hreflang="de" href="https://bailabu.com/de">
+<link rel="alternate" hreflang="pt" href="https://bailabu.com/pt">
+<link rel="alternate" hreflang="ar" href="https://bailabu.com/ar">
+<link rel="alternate" hreflang="tr" href="https://bailabu.com/tr">
 <link rel="alternate" hreflang="x-default" href="https://bailabu.com/">
 <link rel="preload" href="assets/fonts/baloo2.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">
@@ -718,7 +719,7 @@
     <div class="shelf-head">
       <h2 class="shelf-title"><span class="ico" style="background:#FFF" aria-hidden="true"><img src="assets/chars/balli.webp" alt="" width="96" height="96" class="host"></span><span data-i18n="coloring_title">Coloring pages</span></h2>
       <a href="#color-online" class="see-all" data-say="nav_coloring"><span data-i18n="online_color">Color online</span><span aria-hidden="true" class="rtl:-scale-x-100 inline-block">›</span></a>
-      <p class="shelf-sub"><span data-i18n="coloring_text">Print, grab your crayons and color in your island friends!</span> <span class="text-sm" data-i18n="coloring_hint">PDF, ready to print on A4 or Letter. Free for use at home, in daycare and in kindergarten.</span></p>
+      <p class="shelf-sub"><span data-i18n="coloring_text">Print, grab your crayons and color in your island friends!</span> <span class="text-sm" data-i18n="coloring_hint">PDF, ready to print on A4 or Letter. Free for use at home, in daycare and in kindergarten.</span> <a id="printsHub" class="font-bold underline" href="https://bailabu.com/coloring-pages" data-i18n="coloring_title">Coloring pages</a></p>
     </div>
     <div class="shelf"><ul id="coloringGrid" class="shelf-row print-row"><li><a href="#color-online" class="online-tile" data-say="nav_coloring"><img src="assets/chars/ball_blue.webp" alt="" width="360" height="360" loading="lazy"><span>Color online</span></a></li><li><button class="group block w-full h-full text-start rounded-[1.5rem] bg-white p-3 shadow-pop ring-4 ring-white hover:ring-violet/40 hover:-translate-y-0.5 transition focus:outline-none focus-visible:ring-violet" type="button"><img src="assets/print/bailabu.webp" alt="Bailabu coloring page" width="320" height="400" loading="lazy" class="w-full aspect-[4/5] object-contain">
        <span class="mt-2 block font-extrabold leading-tight">Bailabu</span></button></li><li><button class="group block w-full h-full text-start rounded-[1.5rem] bg-white p-3 shadow-pop ring-4 ring-white hover:ring-violet/40 hover:-translate-y-0.5 transition focus:outline-none focus-visible:ring-violet" type="button"><img src="assets/print/kiko.webp" alt="Kiko coloring page" width="320" height="400" loading="lazy" class="w-full aspect-[4/5] object-contain">
@@ -1070,6 +1071,8 @@ const CONTACT_KEY = "1c2aa0db-814c-4d21-96c4-2349a0cda00b";
 const STATS_SITE = "bailabu";
 /* Coloring pages (assets/print/): one picture for all languages (preview .webp/.png), the printable PDF per language in <lang>/.
    Names = _shared/printables/character_catalog.json, PDFs copied by tools/build_prints.py. */
+// Address of the coloring pages per language (tools/build_pages.js writes them)
+const PRINT_HUB = { en: "coloring-pages", es: "dibujos-para-colorear", de: "malvorlagen", pt: "desenhos-para-colorir", ar: "coloring-pages", tr: "boyama-sayfalari" };
 const PRINTS = [
   ["bailabu", {"all": "Bailabu", "es": "Bailabú", "ar": "بايلابو"}],
   ["kiko", {"all": "Kiko", "tr": "Afacan Kurbağa", "ar": "كيكو"}],
@@ -1586,11 +1589,14 @@ function praise(stage) {
 function retrigger(node, cls) { node.classList.remove(cls); void node.offsetWidth; node.classList.add(cls); }
 
 /* ---------------- Language ---------------- */
+// bailabu.com/tr, /de … are the same page prerendered in that language (tools/prerender.py), so search engines see all six. "/" adapts to the visitor.
+const pathLang = () => { const m = location.hostname === "bailabu.com" && location.pathname.match(/^\/(es|de|pt|ar|tr)$/); return m ? m[1] : null; };
 function detectLang() {
   /* Old links with ?lang=xx keep working: the choice is saved and the address stays bailabu.com. */
   const u = new URL(location.href), q = u.searchParams.get("lang");
   if (q !== null) { u.searchParams.delete("lang"); history.replaceState(null, "", u); }
   if (q && T[q]) { store.set("lang", q); return q; }
+  if (pathLang()) { store.set("lang", pathLang()); return pathLang(); }
   const s = store.get("lang", null);
   if (s && T[s]) return s;
   for (const l of navigator.languages || [navigator.language || "en"]) {
@@ -1624,7 +1630,11 @@ function applyLang(code, user) {
   $("#langCur").textContent = code.toUpperCase();
   $("#ctaWatch").href = `https://www.youtube.com/@${channelFor(code).handle}`;
   $("#ctaWatch").dataset.count = `youtube-${channelFor(code).code}`;
-  if (user) store.set("lang", code);
+  $("#printsHub").href = `https://bailabu.com/${code === "en" ? "" : code + "/"}${PRINT_HUB[code]}`;
+  if (user) {
+    store.set("lang", code);
+    if (pathLang() && pathLang() !== code) history.replaceState(null, "", (code === "en" ? "/" : "/" + code) + location.hash);
+  }
   renderLangMenu(); renderFriends(); renderVideos(); renderColoring(); renderChannels(); renderTabs(); game.restart(); renderGameCards();
   if (story.open) story.show(story.page);
   window.dispatchEvent(new Event("bailabu-language"));

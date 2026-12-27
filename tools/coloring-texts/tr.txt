@@ -1,0 +1,35 @@
+bailabu|Kulaklıklı Ayı|Ayıcık Bailabu şapkasının üstüne kocaman kulaklığını takmış, patilerinde minik bir yıldız tutuyor. Şapkadaki gizli şekilleri bulun ve her birini başka bir renge boyayın.
+kiko|Kurbağa|Afacan Kurbağa iki eliyle birden selam veriyor, boynunda da puantiyeli bir fular var. Derisi için iki farklı yeşil deneyin, benekleri canlı bir renge boyayın.
+bibi|Arı|Ballı Arı sırt çantasını takmış, yanındaki bal kavanozu taşmak üzere. Çizgileri sırayla boyayın: sarı, siyah, sarı, siyah.
+rolly|Otobüs|Renkli Otobüs yuvarlak farları ve çiçekli tekerlekleriyle gülümsüyor. Bir sürü camı ve bölmesi var, her birini ayrı renge boyayınca tam bir gökkuşağı otobüsü olur.
+blub|Balık|Minik Balık'ın yelpaze gibi yüzgeçleri ve sıra sıra yuvarlak pulları var. İster tek renge boyayın ister her pula ayrı bir renk seçin.
+lumi|Uyku Şapkalı Yıldız|Parla Yıldız ponponlu uyku şapkasını takmış, birazdan uyuyacak. Geniş alanlarıyla uyku öncesi için sakin ve kolay bir boyama.
+memo|Tulumlu Çocuk|Memo'nun kıvırcık saçları, tişörtü ve büyük cepli bir tulumu var. Onu en sevdiğiniz kıyafetlerin renklerine boyayın, ayakkabı bağcıklarını da unutmayın.
+tonton|Oyuncak Ayı|Tonton yuvarlak göbekli, sarılmalık bir oyuncak ayı. Çizgileri çok sade, alanları geniş; eline ilk kez boya kalemi alan minikler için birebir.
+dot|Uğur Böceği|Uğur Böceği başına yapraktan bir şapka takmış, kanatları da benek benek. Boyamadan önce benekleri birlikte sayın.
+miko|Maymun|Maymun Miko çizgili kasketi ve küçük fularıyla gururla duruyor. İnce çizgiler, kalemi düzgün tutmak için güzel bir alıştırma.
+kuku|Aslan|Aslan Kükü'nün kabarık bir yelesi ve şık bir papyonu var. Yelede sarı, turuncu ve kahverengiyi karıştırın, güneş gibi parlasın.
+zippy|Tavşan|Tavşan Zıpzıp'ın upuzun kulakları ve düğmeli bir yeleği var. Tüylerini beyaz bırakabilir, yeleğini neşeli bir renge boyayabilirsiniz.
+pofi|Tulumlu Ayı|Pofuduk Ayıcık ellerini beline koymuş, kocaman düğmeli kısa tulumuyla poz veriyor. Cebi tulumla aynı renk mi olsun, yoksa bambaşka mı?
+lulu|Yavru Ördek|Paytak Ördek minik kanatlarını açmış, başında kocaman bir fiyonk var. Tüyleri sarı, gagası turuncu, fiyonk ise en sevdiğiniz renk olsun.
+mama_duck|Anne Ördek|Anne Ördek geniş kenarlı çiçekli şapkası ve puantiyeli fularıyla gezmeye hazır. Boyayıp anneye hediye etmek için çok güzel bir resim.
+duckling_siblings|Beş Küçük Ördek|Beş küçük ördek yan yana dizilmiş, en sondaki en küçükleri. Birden beşe kadar sayın ve her fiyongu başka bir renge boyayın.
+farmer_ali|Çiftçi|Çiftçi Ali Baba hasır şapkası, kareli gömleği ve sağlam botlarıyla iş başında. Gömleğin küçük kareleri büyük çocuklar için eğlenceli bir uğraş.
+tractor|Traktör|Kocaman arka tekerlekleri, direksiyonu ve uzun egzoz borusuyla bir çiftlik traktörü. Kırmızı mı olsun, yeşil mi, mavi mi? Lastiklere koyu gri çok yakışır.
+pompom|Kuzu|Kuzu Pamuk'un kıvır kıvır yumuşacık tüyleri ve çenesinin altında bir fiyongu var. Kalemle küçük daireler çizerek boyayın, tüyleri daha da kabarık görünsün.
+mumu|İnek|İnek Benekli'nin büyük benekleri ve boynunda bir çanı var. İster sadece benekleri boyayın ister mor bir inek hayal edin.
+tula_and_the_chicks|Tavuk ve Civcivler|Tavuk Tombul üç minik civcivine göz kulak oluyor. Civcivleri sarıya, annenin tüylerini sıcak renklere boyayın.
+badi|Denizci Şapkalı Ördek|Ördek Badi küçük denizci şapkasıyla omzunun üstünden bakıyor. Boyama bitince ayaklarının çevresine mavi dalgalar çizin.
+toby|Köpek|Yavru köpek Fındık dilini çıkarmış, kuyruğunu sallıyor. Gözünün çevresinde bir leke, boynunda künyeli bir tasma var. Hangi renkler yakışır?
+the_moon|Aydede|Aydede uykulu yüzü ve küçük kraterleriyle gülümseyen bir hilal. Açık sarıya boyayın, çevresine de yıldızlar çizip gece gökyüzü yapın.
+elephant|Fil|Neşeli bir fil hortumunu kaldırmış, koca kulaklarını açmış. Gri ona hep yakışır, kulakların içine biraz da pembe ekleyin.
+flamingo|Flamingo|Flamingo tek ayak üstünde duruyor, gerçek flamingolar da dinlenirken böyle yapar. Kanattaki kat kat tüyler için açık ve koyu pembe kullanın.
+kitten|Kedi|Tüylü bir yavru kedi başını yana eğmiş oturuyor. Uzun bıyıkları ve kabarık bir kuyruğu var. Çizgili mi olsun, benekli mi, yoksa tek renk mi?
+turtle|Kaplumbağa|Bir deniz kaplumbağası geniş yüzgeçleriyle suda süzülüyor. Kabuğu bir sürü küçük parçadan oluşuyor, rengârenk bir mozaik için çok uygun.
+car|Araba|İki farı ve yuvarlak hatlarıyla küçük, sevimli bir araba. Önce gövdeyi boyayın, sonra altına bir yol, üstüne bir güneş çizin.
+apple|Elma|Saplı ve tek yapraklı kocaman bir elma. Sade çizgisiyle en küçükler için ideal: kırmızı, yeşil ya da sarı, hepsi olur.
+banana|Muz|Birkaç net çizgiden oluşan kıvrık bir muz. Olgunsa sarıya, biraz daha beklemesi gerekiyorsa yeşile boyayın.
+pear|Armut|Saplı, damarlı yapraklı tombul bir armut. Açık yeşille başlayın, bir yanına biraz sarı ya da kırmızı ekleyin.
+strawberry|Çilek|Yapraktan tacı ve bir sürü minik çekirdeğiyle büyük bir çilek. Çekirdeklerin çevresini kırmızıya boyayın, sonra onlara sarı noktalar koyun.
+ball|Top|Ortasında geniş bir şerit olan yuvarlak bir top. Boyanacak yalnızca üç alan var, en minikler bile gururla bitirir.
+star|Yıldız|Yumuşak, yuvarlak köşeli kocaman tek bir yıldız. Tek renge boyayın ya da içini desenler, noktalar ve simlerle doldurun.
