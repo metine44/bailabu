@@ -74,6 +74,12 @@ song "Geschichten/episodes/W03_Ay_Kim_Isirdi/lang/en/output/thumbnail.en.jpg" mo
 song "Geschichten/episodes/W03_Ay_Kim_Isirdi/lang/tr/output/thumbnail.tr.jpg" moonbite-tr
 song "Geschichten/episodes/W04_Dondurmam_Nereye_Gitti/lang/en/output/thumbnail.en.jpg" icecream
 song "Geschichten/episodes/W04_Dondurmam_Nereye_Gitti/lang/tr/output/thumbnail.tr.jpg" icecream-tr
+song "Geschichten/episodes/W05_Beni_Kim_Takip_Ediyor/lang/en/output/thumbnail.en.jpg" follow
+song "Geschichten/episodes/W05_Beni_Kim_Takip_Ediyor/lang/tr/output/thumbnail.tr.jpg" follow-tr
+song "Geschichten/episodes/W06_Gokkusaginin_Ucunda_Ne_Var/lang/en/output/thumbnail.en.jpg" rainbowend
+song "Geschichten/episodes/W06_Gokkusaginin_Ucunda_Ne_Var/lang/tr/output/thumbnail.tr.jpg" rainbowend-tr
+song "Geschichten/episodes/F01_Parlanin_Buyuk_Yolculugu/lang/en/output/thumbnail.en.jpg" journey
+song "Geschichten/episodes/F01_Parlanin_Buyuk_Yolculugu/lang/tr/output/thumbnail.tr.jpg" journey-tr
 song "Geschichten/episodes/W07_Neden_Hapsiririz/lang/en/output/thumbnail.en.jpg" sneeze
 song "Geschichten/episodes/W07_Neden_Hapsiririz/lang/tr/output/thumbnail.tr.jpg" sneeze-tr
 song "Geschichten/episodes/W08_Arilar_Neden_Dans_Eder/lang/en/output/thumbnail.en.jpg" beedance
