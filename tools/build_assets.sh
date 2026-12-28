@@ -58,6 +58,8 @@ song "Bilderbuch/episodes/E04_Evimizde/lang/en/output/thumbnail.en.jpg" home
 song "Bilderbuch/episodes/E04_Evimizde/lang/tr/output/thumbnail.tr.jpg" home-tr
 song "Bilderbuch/episodes/E06_InsaatAraclari/lang/en/output/thumbnail.en.jpg" dig
 song "Bilderbuch/episodes/E06_InsaatAraclari/lang/tr/output/thumbnail.tr.jpg" dig-tr
+song "Bilderbuch/episodes/E07_CiftlikHayvanlari/lang/en/output/thumbnail.en.jpg" farmbook
+song "Bilderbuch/episodes/E07_CiftlikHayvanlari/lang/tr/output/thumbnail.tr.jpg" farmbook-tr
 song "Geschichten/episodes/K01_Rapunzel/lang/en/output/thumbnail.en.jpg" rapunzel
 song "Geschichten/episodes/K01_Rapunzel/lang/tr/output/thumbnail.tr.jpg" rapunzel-tr
 song "Geschichten/episodes/M11_Sus_Tospik_Sus/lang/en/output/thumbnail.en.jpg" toto
