@@ -60,6 +60,10 @@ song "Bilderbuch/episodes/E06_InsaatAraclari/lang/en/output/thumbnail.en.jpg" di
 song "Bilderbuch/episodes/E06_InsaatAraclari/lang/tr/output/thumbnail.tr.jpg" dig-tr
 song "Bilderbuch/episodes/E07_CiftlikHayvanlari/lang/en/output/thumbnail.en.jpg" farmbook
 song "Bilderbuch/episodes/E07_CiftlikHayvanlari/lang/tr/output/thumbnail.tr.jpg" farmbook-tr
+song "Bilderbuch/episodes/S01_KucukKirmiziTavuk/lang/en/output/thumbnail.en.jpg" redhen
+song "Bilderbuch/episodes/S01_KucukKirmiziTavuk/lang/tr/output/thumbnail.tr.jpg" redhen-tr
+song "Bilderbuch/episodes/S02_KurabiyeAdam/lang/en/output/thumbnail.en.jpg" gingerbread
+song "Bilderbuch/episodes/S02_KurabiyeAdam/lang/tr/output/thumbnail.tr.jpg" gingerbread-tr
 song "Geschichten/episodes/K01_Rapunzel/lang/en/output/thumbnail.en.jpg" rapunzel
 song "Geschichten/episodes/K01_Rapunzel/lang/tr/output/thumbnail.tr.jpg" rapunzel-tr
 song "Geschichten/episodes/M11_Sus_Tospik_Sus/lang/en/output/thumbnail.en.jpg" toto
